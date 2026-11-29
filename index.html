@@ -28,9 +28,11 @@
   --ink:#1C1B18;       /* near-black */
   --muted:#5E594F;
   --line:rgba(28,27,24,.12);
-  --chip:rgba(15,79,75,.07);
-  --accent:#0F4F4B;    /* deep turquoise */
-  --accent-soft:rgba(15,79,75,.11);
+  --chip:rgba(28,27,24,.06);
+  --accent:#1C1B18;    /* black is the working accent */
+  --teal:#0F4F4B;      /* teal is kept for the hero only */
+  --teal-soft:rgba(15,79,75,.11);
+  --accent-soft:rgba(28,27,24,.07);
   --accent-ink:#F5EEE2;
   --f-display:"Fraunces", Georgia, "Times New Roman", serif;
   --f-body:"Fraunces", Georgia, "Times New Roman", serif;
@@ -350,6 +352,81 @@ section[id]{scroll-margin-top:80px}
 @media (max-width:460px){.ct-grid{grid-template-columns:minmax(0,1fr)}}
 footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:center}
 
+
+/* palette: cream and black, teal only where the hero needs a highlight */
+.hero h1 em{color:var(--teal)}
+.hero-photo::before{background:var(--teal-soft)}
+.hero .btn.primary{background:var(--teal);border-color:var(--teal);color:var(--accent-ink)}
+.hero .btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+nav a .short{display:none}
+
+/* hero insight: one finding, then what to do about it */
+.hero-main{position:relative}
+.hero-main .intro{grid-column:1;grid-row:1}
+.hero-main .hero-photo{grid-column:2;grid-row:1}
+.insight{grid-column:2;grid-row:1;align-self:end;justify-self:start;position:relative;z-index:2;width:min(310px,100%);margin:0 0 76px -64px;padding:16px 18px 8px;border-radius:18px;background:var(--glow);border:1px solid var(--line);box-shadow:0 18px 40px rgba(28,27,24,.14)}
+.ins-list{list-style:none;margin:0;padding:0;display:grid}
+.ins{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s}
+.ins.on{visibility:visible;opacity:1;transition:opacity .35s ease}
+.ins-src{display:block;font-size:13px;font-style:italic;color:var(--muted);margin-bottom:6px}
+.ins-data{font-size:16px;line-height:1.35;font-weight:500;color:var(--ink)}
+.ins-do{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px;line-height:1.35;font-weight:600;color:var(--teal);opacity:0;transform:translateY(4px);transition:opacity .4s ease,transform .4s ease}
+.ins.done .ins-do{opacity:1;transform:none}
+.ins-dots{display:flex;gap:2px;margin:6px -6px 0}
+.ins-dots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.ins-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.ins-dots button[aria-current="true"]::before{background:var(--teal);transform:scale(1.25)}
+.ins-dots button:focus-visible{outline:2px solid var(--teal);outline-offset:0;border-radius:50%}
+
+/* experience: an open ledger, all roles visible */
+.xr-list{display:grid}
+.xr{display:grid;grid-template-columns:210px minmax(0,1fr);gap:10px 44px;padding:34px 0;border-top:1px solid var(--line)}
+.xr:last-child{border-bottom:1px solid var(--line)}
+.xr-side{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.xr-side img{display:block;height:30px;width:auto;max-width:130px;object-fit:contain;border-radius:5px;margin-bottom:6px}
+.xr-co{font-size:20px;font-weight:600;line-height:1.2}
+.xr-when{font-style:italic;color:var(--muted);font-size:15px;line-height:1.5}
+.xr-role{font-size:clamp(22px,2.4vw,28px);font-weight:600}
+.xr .team{color:var(--muted);font-style:italic;margin-top:4px;font-size:16px}
+.xr .stats{display:flex;flex-wrap:wrap;gap:20px 48px;margin:22px 0 20px}
+.xr .stat{background:none;border-radius:0;padding:0 0 0 16px;border-left:2px solid var(--ink);max-width:230px;gap:6px}
+.xr .stat b{color:var(--ink);font-size:clamp(34px,3.6vw,44px)}
+.xr details.more{margin-top:4px}
+.xr:hover{transform:none;box-shadow:none}
+
+/* skills and education: open layouts, no boxes */
+.kit2{background:none;padding:0;border-radius:0}
+.bubbles a,.tpill{background:var(--surface)}
+.edu2{gap:20px 56px}
+.school{background:none;border-radius:0;padding:24px 0 0;border-top:1px solid var(--line)}
+.edu-chips span{background:var(--surface)}
+
+/* contact: the one dark block that closes the page */
+.contact{background:var(--ink);color:var(--bg);padding:32px}
+.contact p{color:rgba(245,238,226,.74)}
+.contact .btn.primary{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.contact .btn.primary:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.ct{background:rgba(245,238,226,.09);color:var(--bg)}
+.ct:hover{background:rgba(245,238,226,.16);box-shadow:none}
+.ct svg{stroke:var(--bg)}
+.ct svg.li{color:var(--bg)}
+.ct .k b{color:var(--bg);opacity:.78}
+.ct:focus-visible{outline-color:var(--bg)}
+
+/* personal projects: a 2x2 grid with edge-to-edge covers */
+#ai .flips{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ai .flip{height:610px}
+#ai .face .cover{height:270px;border-radius:16px}
+@media (max-width:980px){#ai .flips{grid-template-columns:minmax(0,1fr)}#ai .flip{height:590px}#ai .face .cover{height:230px}}
+@media (max-width:520px){#ai .flip{height:560px}#ai .face .cover{height:190px}}
+
+/* covers run edge to edge on every project card */
+.face.front{padding:0 0 24px}
+.face.front>*:not(.cover){margin-inline:24px}
+.face.front .cover{border-radius:0;width:100%}
+#ai .face.front .cover{height:260px}
+@media (max-width:980px){#ai .face.front .cover{height:220px}}
+@media (max-width:520px){#ai .face.front .cover{height:180px}}
 @media (max-width:860px){
   .hero-main{grid-template-columns:minmax(0,1fr);gap:8px}
   .intro{padding-bottom:0}
@@ -367,6 +444,22 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
   @keyframes rise{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
 }
 @media (max-width:520px){nav ul{gap:14px;flex-wrap:nowrap}nav a{font-size:14px}.hero-photo{order:-1;justify-content:flex-start}.hero-photo img{max-width:210px}.hero-photo::before{left:105px;width:200px;bottom:18%}.flip{height:500px}}
+
+@media (max-width:860px){
+  .hero-main .intro,.hero-main .hero-photo{grid-column:1;grid-row:auto}
+  .insight{grid-column:1;grid-row:auto;justify-self:center;width:min(360px,100%);margin:-28px 0 8px}
+  .xr{grid-template-columns:minmax(0,1fr);gap:10px;padding:26px 0}
+  .xr-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px}
+  .xr-side img{margin:0}
+  .xr-when{flex-basis:100%}
+  .contact{padding:24px}
+}
+@media (max-width:520px){
+  nav a .long{display:none}nav a .short{display:inline}
+  nav ul{gap:12px}nav a{font-size:13.5px}
+  .insight{order:1;justify-self:stretch;width:auto;margin:12px 0 0}
+  .xr .stats{gap:18px 28px}
+}
 </style>
 </head>
 <body>
@@ -377,8 +470,8 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
   <nav aria-label="Main">
     <ul>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#work">Projects</a></li>
-      <li><a href="#ai">Portfolio</a></li>
+      <li><a href="#work"><span class="long">Client Work</span><span class="short">Clients</span></a></li>
+      <li><a href="#ai"><span class="long">Personal Projects</span><span class="short">Personal</span></a></li>
       <li><a href="#toolkit">Skills</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -403,6 +496,10 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
       </aside>
     </div>
     <div class="hero-photo"><img src="images/rohaan.webp" fetchpriority="high" alt="Rohaan Sunil" width="640" height="901"></div>
+    <div class="insight" role="region" aria-label="Examples of findings and recommendations from my projects">
+      <ol class="ins-list"><li class="ins on done"><span class="ins-src">GA4 E-Commerce Analytics</span><p class="ins-data">Mobile is 63% of users but only 10% of buyers</p><p class="ins-do"><span aria-hidden="true">→</span> Fix mobile checkout: about 11% more buyers</p></li><li class="ins"><span class="ins-src">Comtesse du Barry</span><p class="ins-data">A third of annual revenue lands in one season: Christmas</p><p class="ins-do"><span aria-hidden="true">→</span> Build a year-round product line and B2B partnerships</p></li><li class="ins"><span class="ins-src">Autonomous Vehicles</span><p class="ins-data">Platform operators earn 40–50% margins, carmakers 5–10%</p><p class="ins-do"><span aria-hidden="true">→</span> Own the customer and the data, not only the car</p></li></ol>
+      <div class="ins-dots"><button type="button" aria-label="Show example 1: GA4 E-Commerce Analytics" aria-current="true"></button><button type="button" aria-label="Show example 2: Comtesse du Barry"></button><button type="button" aria-label="Show example 3: Autonomous Vehicles"></button></div>
+    </div>
     </div>
 
   </header>
@@ -414,25 +511,17 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
       </div>
     </div>
 
-    <div class="xp">
-      <div class="xp-tabs" role="tablist" aria-label="Roles">
-        <button class="xp-tab" role="tab" id="tab-sg" aria-controls="panel-sg" aria-selected="true" type="button"><img src="images/logo-saint-gobain.png" alt="" height="24"><span>Saint-Gobain</span></button>
-        <button class="xp-tab" role="tab" id="tab-st" aria-controls="panel-st" aria-selected="false" tabindex="-1" type="button"><img src="images/logo-stellantis.png" alt="" height="24"><span>Stellantis</span></button>
-        <button class="xp-tab" role="tab" id="tab-bc" aria-controls="panel-bc" aria-selected="false" tabindex="-1" type="button"><img src="images/logo-bouygues-construction.png" alt="" height="24"><span>Bouygues Construction</span></button>
-        <button class="xp-tab" role="tab" id="tab-dc" aria-controls="panel-dc" aria-selected="false" tabindex="-1" type="button"><img src="images/logo-180dc.png" alt="" height="24"><span>180 Degrees Consulting</span></button>
-      </div>
-
-      <article class="xp-panel" role="tabpanel" id="panel-sg" aria-labelledby="tab-sg">
-        <div class="xp-head">
-          <div><h3>Assistant International Market Manager</h3><p class="team">Concrete Works · Construction Chemicals</p></div>
-          <p class="xp-when">Aug 2024 – Aug 2026<br>La Défense, France</p>
-        </div>
-        <div class="stats">
+    <div class="xr-list">
+      <article class="xr" id="role-sg">
+        <div class="xr-side"><img src="images/logo-saint-gobain.png" alt="" height="30"><p class="xr-co">Saint-Gobain</p><p class="xr-when">Aug 2024 – Aug 2026<br>La Défense, France</p></div>
+        <div class="xr-main">
+          <h3 class="xr-role">Assistant International Market Manager</h3><p class="team">Concrete Works · Construction Chemicals</p>
+          <div class="stats">
           <div class="stat"><b><span class="count" data-to="25" data-suffix="+">25+</span></b><span>countries analysed for Go-to-Market and product strategy</span></div>
           <div class="stat"><b><span class="count" data-to="400" data-suffix="+">400+</span></b><span>products benchmarked to reveal portfolio gaps</span></div>
           <div class="stat"><b><span class="count" data-to="20" data-suffix="+">20+</span></b><span>stakeholders trained across 5 countries</span></div>
         </div>
-        <details class="more">
+          <details class="more">
           <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
           <ul class="points">
             <li>Analysed concrete works <strong>markets and competitors across 25+ countries</strong> to shape <strong>Go-to-Market and product strategies</strong>.</li>
@@ -445,19 +534,18 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
           </ul>
           <div class="tags"><span class="tag">Market Analysis</span><span class="tag">Competitor Benchmarking</span><span class="tag">Go-to-Market</span><span class="tag">Dashboards</span><span class="tag">Training</span><span class="tag">Vendor Management</span></div>
         </details>
-      </article>
-
-      <article class="xp-panel" role="tabpanel" id="panel-st" aria-labelledby="tab-st" hidden>
-        <div class="xp-head">
-          <div><h3>Consumer &amp; Market Insights Assistant</h3><p class="team">Brand Portfolio Team</p></div>
-          <p class="xp-when">Jan 2024 – Jul 2024<br>Poissy, France</p>
         </div>
-        <div class="stats">
+      </article>
+      <article class="xr" id="role-st">
+        <div class="xr-side"><img src="images/logo-stellantis.png" alt="" height="30"><p class="xr-co">Stellantis</p><p class="xr-when">Jan 2024 – Jul 2024<br>Poissy, France</p></div>
+        <div class="xr-main">
+          <h3 class="xr-role">Consumer &amp; Market Insights Assistant</h3><p class="team">Brand Portfolio Team</p>
+          <div class="stats">
           <div class="stat"><b><span class="count" data-to="20">20</span></b><span>KPIs built into the Brand Health Dashboard</span></div>
           <div class="stat"><b><span class="count" data-to="6">6</span></b><span>countries tracked, from awareness to loyalty</span></div>
           <div class="stat"><b><span class="count" data-to="6">6</span></b><span>customer profiles in a segmentation study</span></div>
         </div>
-        <details class="more">
+          <details class="more">
           <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
           <ul class="points">
             <li>Led a <strong>Brand Health Dashboard</strong> tracking <strong>20 KPIs across 6 countries</strong>, from awareness through consideration to loyalty.</li>
@@ -467,19 +555,18 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
           </ul>
           <div class="tags"><span class="tag">Brand Tracking</span><span class="tag">Segmentation</span><span class="tag">Pricing</span><span class="tag">CRM</span><span class="tag">Positioning</span></div>
         </details>
-      </article>
-
-      <article class="xp-panel" role="tabpanel" id="panel-bc" aria-labelledby="tab-bc" hidden>
-        <div class="xp-head">
-          <div><h3>Low-Tech Desirability Study</h3><p class="team">Sustainability and Circular Construction</p></div>
-          <p class="xp-when">Jan 2025 – Jun 2025<br>Cergy, France</p>
         </div>
-        <div class="stats">
+      </article>
+      <article class="xr" id="role-bc">
+        <div class="xr-side"><img src="images/logo-bouygues-construction.png" alt="" height="30"><p class="xr-co">Bouygues Construction</p><p class="xr-when">Jan 2025 – Jun 2025<br>Cergy, France</p></div>
+        <div class="xr-main">
+          <h3 class="xr-role">Low-Tech Desirability Study</h3><p class="team">Sustainability and Circular Construction</p>
+          <div class="stats">
           <div class="stat"><b><span class="count" data-to="20" data-suffix="+">20+</span></b><span>in-depth stakeholder interviews</span></div>
           <div class="stat"><b><span class="count" data-to="100" data-suffix="+">100+</span></b><span>survey responses analysed</span></div>
           <div class="stat"><b><span class="count" data-to="5">5</span></b><span>stakeholder groups mapped</span></div>
         </div>
-        <details class="more">
+          <details class="more">
           <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
           <ul class="points">
             <li>Researched how to make <strong>low-tech building solutions</strong> more desirable to the people who decide whether they get built.</li>
@@ -489,18 +576,17 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
           </ul>
           <div class="tags"><span class="tag">Stakeholder Research</span><span class="tag">Expert Interviews</span><span class="tag">Survey Design</span><span class="tag">Circular Economy</span></div>
         </details>
-      </article>
-
-      <article class="xp-panel" role="tabpanel" id="panel-dc" aria-labelledby="tab-dc" hidden>
-        <div class="xp-head">
-          <div><h3>Operations &amp; Recruitment Director</h3><p class="team">Student Consultancy for Non-Profits and Social Enterprises</p></div>
-          <p class="xp-when">Aug 2023 – Aug 2024<br>Cergy, France</p>
         </div>
-        <div class="stats">
+      </article>
+      <article class="xr" id="role-dc">
+        <div class="xr-side"><img src="images/logo-180dc.png" alt="" height="30"><p class="xr-co">180 Degrees Consulting</p><p class="xr-when">Aug 2023 – Aug 2024<br>Cergy, France</p></div>
+        <div class="xr-main">
+          <h3 class="xr-role">Operations &amp; Recruitment Director</h3><p class="team">Student Consultancy for Non-Profits and Social Enterprises</p>
+          <div class="stats">
           <div class="stat"><b><span class="count" data-to="15">15</span></b><span>new consultants recruited for the chapter</span></div>
           <div class="stat"><b><span class="count" data-to="3">3</span></b><span>verticals run: marketing, consulting and recruitment</span></div>
         </div>
-        <details class="more">
+          <details class="more">
           <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
           <ul class="points">
             <li>Led <strong>recruitment</strong> for the chapter, bringing in <strong>around 15 new consultants</strong>.</li>
@@ -508,6 +594,7 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
             <li>Previously <strong>Consultant and Branch Head</strong> of the 180DC chapter at NITK.</li>
           </ul>
         </details>
+        </div>
       </article>
     </div>
   </section>
@@ -515,7 +602,7 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
   <section id="work">
     <div class="sec-head">
       <div>
-        <h2>Projects</h2>
+        <h2>Client Work</h2>
       </div>
     </div>
 
@@ -686,7 +773,7 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
   <section id="ai">
     <div class="sec-head">
       <div>
-        <h2>Personal Project Portfolio</h2>
+        <h2>Personal Projects</h2>
       </div>
     </div>
 
@@ -694,7 +781,7 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
       <article class="flip" aria-label="GA4 E-Commerce Analytics">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-ga4-v5.webp" alt="Power BI funnel: 78% of visitors never view a product" width="1200" height="750" loading="lazy">
+            <img class="cover" src="images/cover-ga4-v6.webp" alt="Power BI funnel: 78% of visitors never view a product" width="1200" height="650" loading="lazy">
             <span class="status">Data Project</span>
             <h3>GA4 E-Commerce Analytics</h3>
             <p class="hook">Sessions grew <em>42%</em> year over year, yet revenue barely moved. Why does this happen?</p>
@@ -716,7 +803,7 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
       <article class="flip" aria-label="Competitor Overview">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-ai.webp" alt="Bar chart from an example competitive brief" width="1000" height="600" loading="lazy">
+            <img class="cover" src="images/cover-ai-v2.webp" alt="Bar chart from an example competitive brief" width="1200" height="650" loading="lazy">
             <span class="status">Claude Skill</span>
             <h3>Competitor Overview</h3>
             <p class="hook">One request in, a <em>sourced</em> competitive brief out: rivals, pricing, positioning and what to do next.</p>
@@ -740,7 +827,7 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
       <article class="flip" aria-label="Research Report">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-research.webp" alt="First page of an example research report with numbered citations" width="1000" height="600" loading="lazy">
+            <img class="cover" src="images/cover-research-v2.webp" alt="First page of an example research report with numbered citations" width="1200" height="650" loading="lazy">
             <span class="status">Claude Code Workflow</span>
             <h3>Research Report</h3>
             <p class="hook">One topic in, a <em>fully cited</em> research report out, with every claim labelled by how strong its evidence is.</p>
@@ -764,7 +851,7 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
       <article class="flip" aria-label="Automated Weekly Sleep Report">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-health-v2.webp" alt="Weekly sleep report with sleep score, nights of 7 hours or more and REM share" width="1200" height="750" loading="lazy">
+            <img class="cover" src="images/cover-health-v3.webp" alt="Weekly sleep report with sleep score, nights of 7 hours or more and REM share" width="1200" height="650" loading="lazy">
             <span class="status">AI Workflow</span>
             <h3>Automated Weekly Sleep Report</h3>
             <p class="hook">Health apps show a score, not what to change. Every Monday, a report built from <em>real</em> sleep data does.</p>
@@ -930,11 +1017,11 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
       <div class="kgroup">
         <span class="k">Skills</span>
         <div class="bubbles">
-          <a href="#experience" data-tab="tab-sg" title="Saint-Gobain">Market &amp; Competitor Analysis</a>
-          <a href="#experience" data-tab="tab-st" title="Stellantis">Customer Segmentation</a>
+          <a href="#role-sg" title="Saint-Gobain">Market &amp; Competitor Analysis</a>
+          <a href="#role-st" title="Stellantis">Customer Segmentation</a>
           <a href="#work" data-open="cs-comtesse" title="Comtesse du Barry">Brand Strategy</a>
-          <a href="#experience" data-tab="tab-sg" title="Saint-Gobain">Go-to-Market Planning</a>
-          <a href="#experience" data-tab="tab-st" title="Stellantis">Positioning &amp; Marketing Mix</a>
+          <a href="#role-sg" title="Saint-Gobain">Go-to-Market Planning</a>
+          <a href="#role-st" title="Stellantis">Positioning &amp; Marketing Mix</a>
         </div>
       </div>
       <div class="kgroup">
@@ -1024,7 +1111,7 @@ document.querySelectorAll('.ct[data-copy]').forEach(function(b){
 (function(){
   if(!('IntersectionObserver' in window)) return;
   try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
-  var els=[].slice.call(document.querySelectorAll('.xp,.flip,.case:not(.cs-body),.skill-card,.tools-wrap,.school'));
+  var els=[].slice.call(document.querySelectorAll('.xr,.flip,.case:not(.cs-body),.skill-card,.tools-wrap,.school'));
   var vh=window.innerHeight||800;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(e){ if(e.getBoundingClientRect().top>vh){ e.classList.add('pre'); io.observe(e); } });
@@ -1075,23 +1162,7 @@ document.querySelectorAll('.ct[data-copy]').forEach(function(b){
 })();
 </script>
 <script>
-(function(){
-  function countUp(el){var to=+el.getAttribute('data-to'),suf=el.getAttribute('data-suffix')||'',t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1000),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-  var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  var tabs=[].slice.call(document.querySelectorAll('.xp-tab'));
-  function select(tab,focus){
-    tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;var p=document.getElementById(t.getAttribute('aria-controls'));if(p)p.hidden=!on;});
-    if(focus)tab.focus();
-    var panel=document.getElementById(tab.getAttribute('aria-controls'));
-    if(panel&&!reduce)panel.querySelectorAll('.stats .count').forEach(countUp);
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){select(t,false);});
-    t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];else if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];else if(k==='Home')n=tabs[0];else if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();select(n,true);}});
-  });
-  document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){var t=document.getElementById(a.getAttribute('data-tab'));if(t)select(t,false);});});
-  document.querySelectorAll('a[data-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
-})();
+document.querySelectorAll('a[data-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
 </script>
 
 
@@ -1101,6 +1172,30 @@ document.querySelectorAll('.ct[data-copy]').forEach(function(b){
 (function(){var b=document.querySelector('.progress');if(!b)return;var q=false;
 function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')';q=false;}
 addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
+</script>
+<script>
+(function(){
+  var box=document.querySelector('.insight'); if(!box) return;
+  var items=[].slice.call(box.querySelectorAll('.ins')), dots=[].slice.call(box.querySelectorAll('.ins-dots button'));
+  var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  var cur=0, t1=null, t2=null, paused=false;
+  function show(i,instant){
+    cur=(i+items.length)%items.length;
+    items.forEach(function(el,k){el.classList.toggle('on',k===cur);el.classList.remove('done');});
+    dots.forEach(function(d,k){if(k===cur)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
+    clearTimeout(t1);clearTimeout(t2);
+    if(instant||reduce){items[cur].classList.add('done');}
+    else{t1=setTimeout(function(){items[cur].classList.add('done');},1800);}
+    if(!reduce&&!instant){t2=setTimeout(function(){if(!paused)show(cur+1);else schedule();},7000);}
+  }
+  function schedule(){clearTimeout(t2);t2=setTimeout(function(){if(!paused)show(cur+1);else schedule();},3000);}
+  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k,true);});});
+  box.addEventListener('mouseenter',function(){paused=true;});
+  box.addEventListener('mouseleave',function(){paused=false;});
+  box.addEventListener('focusin',function(){paused=true;});
+  box.addEventListener('focusout',function(){paused=false;});
+  if(!reduce){show(0);}
+})();
 </script>
 <script data-goatcounter="https://rodragon29.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
