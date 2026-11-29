@@ -360,24 +360,6 @@ footer{padding-block:8px 32px;font-size:14px;color:var(--muted);text-align:cente
 .hero .btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 nav a .short{display:none}
 
-/* hero insight: one finding, then what to do about it */
-.hero-main{position:relative}
-.hero-main .intro{grid-column:1;grid-row:1}
-.hero-main .hero-photo{grid-column:2;grid-row:1}
-.insight{grid-column:2;grid-row:1;align-self:end;justify-self:start;position:relative;z-index:2;width:min(310px,100%);margin:0 0 76px -64px;padding:16px 18px 8px;border-radius:18px;background:var(--glow);border:1px solid var(--line);box-shadow:0 18px 40px rgba(28,27,24,.14)}
-.ins-list{list-style:none;margin:0;padding:0;display:grid}
-.ins{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s}
-.ins.on{visibility:visible;opacity:1;transition:opacity .35s ease}
-.ins-src{display:block;font-size:13px;font-style:italic;color:var(--muted);margin-bottom:6px}
-.ins-data{font-size:16px;line-height:1.35;font-weight:500;color:var(--ink)}
-.ins-do{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px;line-height:1.35;font-weight:600;color:var(--teal);opacity:0;transform:translateY(4px);transition:opacity .4s ease,transform .4s ease}
-.ins.done .ins-do{opacity:1;transform:none}
-.ins-dots{display:flex;gap:2px;margin:6px -6px 0}
-.ins-dots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.ins-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
-.ins-dots button[aria-current="true"]::before{background:var(--teal);transform:scale(1.25)}
-.ins-dots button:focus-visible{outline:2px solid var(--teal);outline-offset:0;border-radius:50%}
-
 /* experience: an open ledger, all roles visible */
 .xr-list{display:grid}
 .xr{display:grid;grid-template-columns:210px minmax(0,1fr);gap:10px 44px;padding:34px 0;border-top:1px solid var(--line)}
@@ -447,7 +429,6 @@ nav a .short{display:none}
 
 @media (max-width:860px){
   .hero-main .intro,.hero-main .hero-photo{grid-column:1;grid-row:auto}
-  .insight{grid-column:1;grid-row:auto;justify-self:center;width:min(360px,100%);margin:-28px 0 8px}
   .xr{grid-template-columns:minmax(0,1fr);gap:10px;padding:26px 0}
   .xr-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px}
   .xr-side img{margin:0}
@@ -457,7 +438,6 @@ nav a .short{display:none}
 @media (max-width:520px){
   nav a .long{display:none}nav a .short{display:inline}
   nav ul{gap:12px}nav a{font-size:13.5px}
-  .insight{order:1;justify-self:stretch;width:auto;margin:12px 0 0}
   .xr .stats{gap:18px 28px}
 }
 </style>
@@ -496,10 +476,6 @@ nav a .short{display:none}
       </aside>
     </div>
     <div class="hero-photo"><img src="images/rohaan.webp" fetchpriority="high" alt="Rohaan Sunil" width="640" height="901"></div>
-    <div class="insight" role="region" aria-label="Examples of findings and recommendations from my projects">
-      <ol class="ins-list"><li class="ins on done"><span class="ins-src">GA4 E-Commerce Analytics</span><p class="ins-data">Mobile is 63% of users but only 10% of buyers</p><p class="ins-do"><span aria-hidden="true">→</span> Fix mobile checkout: about 11% more buyers</p></li><li class="ins"><span class="ins-src">Comtesse du Barry</span><p class="ins-data">A third of annual revenue lands in one season: Christmas</p><p class="ins-do"><span aria-hidden="true">→</span> Build a year-round product line and B2B partnerships</p></li><li class="ins"><span class="ins-src">Autonomous Vehicles</span><p class="ins-data">Platform operators earn 40–50% margins, carmakers 5–10%</p><p class="ins-do"><span aria-hidden="true">→</span> Own the customer and the data, not only the car</p></li></ol>
-      <div class="ins-dots"><button type="button" aria-label="Show example 1: GA4 E-Commerce Analytics" aria-current="true"></button><button type="button" aria-label="Show example 2: Comtesse du Barry"></button><button type="button" aria-label="Show example 3: Autonomous Vehicles"></button></div>
-    </div>
     </div>
 
   </header>
@@ -1172,30 +1148,6 @@ document.querySelectorAll('a[data-open]').forEach(function(a){a.addEventListener
 (function(){var b=document.querySelector('.progress');if(!b)return;var q=false;
 function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')';q=false;}
 addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
-</script>
-<script>
-(function(){
-  var box=document.querySelector('.insight'); if(!box) return;
-  var items=[].slice.call(box.querySelectorAll('.ins')), dots=[].slice.call(box.querySelectorAll('.ins-dots button'));
-  var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  var cur=0, t1=null, t2=null, paused=false;
-  function show(i,instant){
-    cur=(i+items.length)%items.length;
-    items.forEach(function(el,k){el.classList.toggle('on',k===cur);el.classList.remove('done');});
-    dots.forEach(function(d,k){if(k===cur)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
-    clearTimeout(t1);clearTimeout(t2);
-    if(instant||reduce){items[cur].classList.add('done');}
-    else{t1=setTimeout(function(){items[cur].classList.add('done');},1800);}
-    if(!reduce&&!instant){t2=setTimeout(function(){if(!paused)show(cur+1);else schedule();},7000);}
-  }
-  function schedule(){clearTimeout(t2);t2=setTimeout(function(){if(!paused)show(cur+1);else schedule();},3000);}
-  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k,true);});});
-  box.addEventListener('mouseenter',function(){paused=true;});
-  box.addEventListener('mouseleave',function(){paused=false;});
-  box.addEventListener('focusin',function(){paused=true;});
-  box.addEventListener('focusout',function(){paused=false;});
-  if(!reduce){show(0);}
-})();
 </script>
 <script data-goatcounter="https://rodragon29.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
