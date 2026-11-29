@@ -398,12 +398,11 @@ nav a .short{display:none}
 
 /* colour: a tint per section, a colour per card, teal and clay as accents */
 :root{--teal:#0F4F4B;--clay:#A8553B}
-section[id]{position:relative;padding-block:60px}
-#experience,#work,#ai,#toolkit{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
-#experience{--band:#EEE1C9;--sc:var(--clay)}
-#work{--band:#DCE9E3;--sc:var(--teal)}
-#ai{--band:#F2E3D6;--sc:var(--clay)}
-#toolkit{--band:#E4EAD6;--sc:var(--teal)}
+section[id]{position:relative;padding-block:48px}
+#experience{--sc:var(--clay)}
+#work{--sc:var(--teal)}
+#ai{--sc:var(--clay)}
+#toolkit{--sc:var(--teal)}
 #education{--sc:var(--clay)}
 #contact{--sc:var(--teal)}
 .sec-head h2::after{background:var(--sc,var(--ink));width:64px}
@@ -427,8 +426,8 @@ nav a:hover,nav a.active{color:var(--teal)}
 .xr .stat{border-left-color:var(--rc)}
 .xr .stat b{color:var(--teal)}
 .xr .xr-role{color:var(--ink)}
-.xr details.more summary{background:rgba(255,255,255,.55)}
-.bubbles a,.tpill{background:rgba(255,255,255,.62)}
+.xr details.more summary{background:var(--chip)}
+.bubbles a,.tpill{background:var(--surface)}
 .bubbles a:hover{color:var(--teal)}
 .lvl i.on{background:var(--teal)}
 .cert-line .ck{background:var(--teal)}
