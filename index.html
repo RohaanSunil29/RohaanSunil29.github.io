@@ -370,8 +370,8 @@ nav a .short{display:none}
 .xr-when{font-style:italic;color:var(--muted);font-size:15px;line-height:1.5}
 .xr-role{font-size:clamp(22px,2.4vw,28px);font-weight:600}
 .xr .team{color:var(--muted);font-style:italic;margin-top:4px;font-size:16px}
-.xr .stats{display:flex;flex-wrap:wrap;gap:20px 48px;margin:22px 0 20px}
-.xr .stat{background:none;border-radius:0;padding:0 0 0 16px;border-left:2px solid var(--ink);max-width:230px;gap:6px}
+.xr .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin:22px 0 20px}
+.xr .stat{background:none;border-radius:0;padding:0 0 0 16px;border-left:2px solid var(--ink);gap:6px}
 .xr .stat b{color:var(--ink);font-size:clamp(34px,3.6vw,44px)}
 .xr details.more{margin-top:4px}
 .xr:hover{transform:none;box-shadow:none}
@@ -431,7 +431,7 @@ nav a .short{display:none}
 @media (max-width:520px){
   nav a .long{display:none}nav a .short{display:inline}
   nav ul{gap:12px}nav a{font-size:13.5px}
-  .xr .stats{gap:18px 28px}
+  .xr .stats{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
