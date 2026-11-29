@@ -383,17 +383,10 @@ nav a .short{display:none}
 .school{background:none;border-radius:0;padding:24px 0 0;border-top:1px solid var(--line)}
 .edu-chips span{background:var(--surface)}
 
-/* contact: the one dark block that closes the page */
-.contact{background:var(--ink);color:var(--bg);padding:32px}
-.contact p{color:rgba(245,238,226,.74)}
-.contact .btn.primary{background:var(--bg);border-color:var(--bg);color:var(--ink)}
-.contact .btn.primary:hover{background:#fff;border-color:#fff;color:var(--ink)}
-.ct{background:rgba(245,238,226,.09);color:var(--bg)}
-.ct:hover{background:rgba(245,238,226,.16);box-shadow:none}
-.ct svg{stroke:var(--bg)}
-.ct svg.li{color:var(--bg)}
-.ct .k b{color:var(--bg);opacity:.78}
-.ct:focus-visible{outline-color:var(--bg)}
+/* contact: sits on the page background, with black buttons */
+.contact{background:none;color:var(--ink);padding:32px 0 0;border-radius:0;border-top:1px solid var(--line)}
+.contact .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ct{background:var(--surface)}
 
 /* personal projects: a 2x2 grid with edge-to-edge covers */
 #ai .flips{grid-template-columns:repeat(2,minmax(0,1fr))}
