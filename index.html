@@ -419,7 +419,7 @@ nav a:hover,nav a.active{color:var(--teal)}
 .flip .takeaway{background:rgba(255,255,255,.55)}
 .flip .points li::before{background:var(--ci)}
 .flip .face.front .cover{background:var(--c)}
-#role-sg{--rc:#E8452B}#role-st{--rc:#203080}#role-bc{--rc:#E5560F}#role-dc{--rc:#6A9A28}
+#role-sg{--rc:#20489A}#role-st{--rc:#203080}#role-bc{--rc:#E5560F}#role-dc{--rc:#6A9A28}
 .xr .xr-co{color:var(--rc)}
 .xr{border-top-color:rgba(28,27,24,.14)}
 .xr-co{display:flex;align-items:center;gap:10px}
@@ -460,6 +460,11 @@ nav a:hover,nav a.active{color:var(--teal)}
 nav a:hover,nav a.active{color:var(--ink);text-decoration-color:var(--ink)}
 a{text-decoration-color:var(--ink)}
 .school:first-child,.school:last-child{border-top:3px solid var(--ink)}
+
+/* Saint-Gobain: blue to orange, as in the logo */
+#role-sg .xr-co{width:max-content;background:linear-gradient(90deg,#20489A 0%,#E8452B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#role-sg .stat{border-left:0;position:relative}
+#role-sg .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#20489A,#E8452B)}
 
 /* name centred above the intro */
 .hero-name{text-align:center}
