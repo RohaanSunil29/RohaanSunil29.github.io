@@ -455,6 +455,12 @@ nav a:hover,nav a.active{color:var(--teal)}
 .btn:hover,.btn.primary:hover,.flip .btn:hover,.flip .flip-btn:hover,details.more summary:hover,.xr details.more summary:hover{background:#0B3B38!important;border-color:#0B3B38!important;color:#fff!important;filter:none!important}
 .btn.icon svg{stroke:currentColor}
 
+/* underlines and rules are always black */
+.sec-head h2::after{background:var(--ink)}
+nav a:hover,nav a.active{color:var(--ink);text-decoration-color:var(--ink)}
+a{text-decoration-color:var(--ink)}
+.school:first-child,.school:last-child{border-top:3px solid var(--ink)}
+
 /* name centred above the intro */
 .hero-name{text-align:center}
 .hero{gap:8px;padding-block:24px 0}
