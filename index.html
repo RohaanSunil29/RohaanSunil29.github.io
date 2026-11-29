@@ -23,7 +23,7 @@
   --bg:#F5EEE2;        /* warm cream */
   --bg-deep:#ECE2D0;
   --glow:#FBF7F0;
-  --surface:#EEE5D5;   /* soft card */
+  --surface:#E9DDC8;   /* soft card */
   --surface-2:#E7DBC6;
   --ink:#1C1B18;       /* near-black */
   --muted:#5E594F;
@@ -446,6 +446,15 @@ nav a:hover,nav a.active{color:var(--teal)}
   .flip:hover{transform:translateY(-4px)}
 }
 
+/* one card tone (a deeper cream) and teal buttons everywhere */
+.flip{--c:#E9DDC8!important;--ci:#0F4F4B!important}
+.flip .face{background:#E9DDC8}
+.flip .takeaway{background:rgba(255,255,255,.5)}
+.edu-chips span,.ct{background:var(--surface)}
+.btn,.btn.primary,.flip .btn,.flip .btn.primary,.contact .btn.primary,.flip .flip-btn,.flip .flip-btn:not(.ghost),.flip .flip-btn.ghost,details.more summary,.xr details.more summary{background:var(--teal)!important;border-color:var(--teal)!important;color:#F5EEE2!important}
+.btn:hover,.btn.primary:hover,.flip .btn:hover,.flip .flip-btn:hover,details.more summary:hover,.xr details.more summary:hover{background:#0B3B38!important;border-color:#0B3B38!important;color:#fff!important;filter:none!important}
+.btn.icon svg{stroke:currentColor}
+
 /* name centred above the intro */
 .hero-name{text-align:center}
 .hero{gap:8px;padding-block:24px 0}
@@ -810,7 +819,7 @@ nav a:hover,nav a.active{color:var(--teal)}
       <article class="flip" aria-label="GA4 E-Commerce Analytics" style="--c:#CFE5DF;--ci:#0F4F4B">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-ga4-v7.webp" alt="Power BI funnel: 78% of visitors never view a product" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-ga4-v8.webp" alt="Power BI funnel: 78% of visitors never view a product" width="1200" height="650" loading="lazy">
             <span class="status">Data Project</span>
             <h3>GA4 E-Commerce Analytics</h3>
             <p class="hook">Sessions grew <em>42%</em> year over year, yet revenue barely moved. Why does this happen?</p>
@@ -832,7 +841,7 @@ nav a:hover,nav a.active{color:var(--teal)}
       <article class="flip" aria-label="Competitor Overview" style="--c:#EFD6C8;--ci:#A8553B">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-ai-v3.webp" alt="Bar chart from an example competitive brief" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-ai-v4.webp" alt="Bar chart from an example competitive brief" width="1200" height="650" loading="lazy">
             <span class="status">Claude Skill</span>
             <h3>Competitor Overview</h3>
             <p class="hook">One request in, a <em>sourced</em> competitive brief out: rivals, pricing, positioning and what to do next.</p>
@@ -856,7 +865,7 @@ nav a:hover,nav a.active{color:var(--teal)}
       <article class="flip" aria-label="Research Report" style="--c:#DDE5C8;--ci:#55682A">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-research-v3.webp" alt="First page of an example research report with numbered citations" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-research-v4.webp" alt="First page of an example research report with numbered citations" width="1200" height="650" loading="lazy">
             <span class="status">Claude Code Workflow</span>
             <h3>Research Report</h3>
             <p class="hook">One topic in, a <em>fully cited</em> research report out, with every claim labelled by how strong its evidence is.</p>
@@ -880,7 +889,7 @@ nav a:hover,nav a.active{color:var(--teal)}
       <article class="flip" aria-label="Automated Weekly Sleep Report" style="--c:#DAD9EE;--ci:#3F3D86">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-health-v4.webp" alt="Weekly sleep report with sleep score, nights of 7 hours or more and REM share" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-health-v5.webp" alt="Weekly sleep report with sleep score, nights of 7 hours or more and REM share" width="1200" height="650" loading="lazy">
             <span class="status">AI Workflow</span>
             <h3>Automated Weekly Sleep Report</h3>
             <p class="hook">Health apps show a score, not what to change. Every Monday, a report built from <em>real</em> sleep data does.</p>
