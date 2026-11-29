@@ -397,6 +397,9 @@ nav a .short{display:none}
 
 /* name centred above the intro */
 .hero-name{text-align:center}
+.hero .readout{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;margin-top:8px;padding-top:22px}
+@media (max-width:640px){.hero .readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.hero .readout{grid-template-columns:minmax(0,1fr)}}
 .hero{gap:20px}
 .hero-main{align-items:center}
 .hero-main .lede{margin-top:0}
@@ -468,15 +471,15 @@ nav a .short{display:none}
         <a class="btn sm" href="Rohaan_Sunil_CV.pdf" target="_blank" rel="noopener" aria-label="Download CV">CV ↓</a>
         <a class="btn icon" href="https://www.linkedin.com/in/rohaansunil" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="li" aria-hidden="true" viewBox="0 0 1125 1125"><rect x="112" y="112" width="900" height="900" rx="95" fill="none" stroke="currentColor" stroke-width="75"/><circle cx="300" cy="300" r="75" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M225 450h150v450H225zM450 450h150v65c40-45 80-65 128-65 132 0 172 90 172 230v220H750V690c0-75-15-110-70-110-60 0-80 35-80 120v200H450z"/></svg></a>
       </div>
-      <aside class="readout" aria-label="At a glance">
-        <div class="fact"><span class="k">Location</span><span class="v">Paris</span></div>
-        <div class="fact"><span class="k">Right to Work</span><span class="v"><abbr title="Eligible for the French Talent Passport">No Sponsorship Needed in France</abbr></span></div>
-        <div class="fact"><span class="k">Languages</span><span class="v">English C2<br>French B1 (Improving)</span></div>
-        <div class="fact"><span class="k">Previous Sectors</span><span class="v">Construction (B2B)<br>Automotive</span></div>
-      </aside>
     </div>
     <div class="hero-photo"><img src="images/rohaan.webp" fetchpriority="high" alt="Rohaan Sunil" width="640" height="901"></div>
     </div>
+    <aside class="readout" aria-label="At a glance">
+      <div class="fact"><span class="k">Location</span><span class="v">Paris</span></div>
+      <div class="fact"><span class="k">Right to Work</span><span class="v"><abbr title="Eligible for the French Talent Passport">No Sponsorship Needed in France</abbr></span></div>
+      <div class="fact"><span class="k">Languages</span><span class="v">English C2<br>French B1 (Improving)</span></div>
+      <div class="fact"><span class="k">Previous Sectors</span><span class="v">Construction (B2B)<br>Automotive</span></div>
+      </aside>
 
   </header>
 
