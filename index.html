@@ -1374,7 +1374,7 @@ addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(u);}},{
 var ids=['about','experience','essec','ai','toolkit','contact'];
 var names={experience:'What I\u2019ve Done',essec:'Where I Learned',ai:'What I\u2019ve Built',toolkit:'What I Work With',contact:'Let\u2019s Connect'};
 var lab=fab.querySelector('.lbl'),arr=fab.querySelector('.arr'),cur=-1,q=false;
-function upd(){q=false;var y=innerHeight*0.4,idx=0;
+function upd(){q=false;var y=innerHeight*0.7,idx=0;
 ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=y)idx=i;});
 if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)idx=ids.length-1;
 if(idx===cur)return;cur=idx;
