@@ -638,6 +638,22 @@ section[id]{padding-block:24px}
 .sub-title{margin-top:12px}
 #experience .ch-open{padding-top:48px}
 @media (max-width:860px){.ch-open{padding:44px 0 16px}}
+
+/* floating "next chapter" cue */
+.nextfab{position:fixed;right:22px;bottom:22px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#FFFBF2;color:#0F4F4B;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.35);font-family:var(--f-body)}
+.nextfab:hover{background:#DCEADB}
+.nextfab:focus-visible{outline:3px solid #A8E0C4;outline-offset:3px}
+.nextfab .arr{display:inline-block}
+footer{padding-bottom:84px}
+section[id],.chapter{scroll-margin-top:64px}
+@media (max-width:520px){.nextfab{right:50%;transform:translateX(50%);bottom:14px;padding:10px 18px;font-size:15px;white-space:nowrap}}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes fabin{from{opacity:0;transform:translateY(16px)}}
+  @keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateY(4px)}}
+  .nextfab{animation:fabin .6s cubic-bezier(.2,.7,.2,1) 2.2s backwards}
+  .nextfab .arr{animation:nudge 2.4s ease-in-out 3s infinite}
+  @media (max-width:520px){.nextfab{animation:fabin .6s cubic-bezier(.2,.7,.2,1) 2.2s backwards}}
+}
 </style>
 </head>
 <body>
@@ -764,7 +780,6 @@ section[id]{padding-block:24px}
         </div>
       </article>
     </div>
-    <p class="next-wrap"><a class="next" href="#essec">Next: Where I Learned <span aria-hidden="true">↓</span></a></p>
   </section>
 
   
@@ -950,7 +965,6 @@ section[id]{padding-block:24px}
       </article>
     </div>
   </section>
-  <p class="next-wrap"><a class="next" href="#ai">Next: What I’ve Built <span aria-hidden="true">↓</span></a></p>
   </div>
 
   <section id="ai">
@@ -1184,7 +1198,6 @@ section[id]{padding-block:24px}
         </div>
       </div>
     </dialog>
-    <p class="next-wrap"><a class="next" href="#toolkit">Next: What I Work With <span aria-hidden="true">↓</span></a></p>
   </section>
 
   <section id="toolkit">
@@ -1216,7 +1229,6 @@ section[id]{padding-block:24px}
         <a class="cert-line" href="certificates/mckinsey-forward.pdf" target="_blank" rel="noopener"><span class="ck" aria-hidden="true">✓</span><b>McKinsey.org · Forward Program</b><small>↗</small></a>
       </div>
     </div>
-    <p class="next-wrap"><a class="next" href="#contact">Next: Let’s Connect <span aria-hidden="true">↓</span></a></p>
   </section>
 
   
@@ -1239,6 +1251,7 @@ section[id]{padding-block:24px}
     </div>
   </section>
 
+  <a class="nextfab" id="nextfab" href="#experience"><span class="lbl">Next: What I’ve Done</span> <span class="arr" aria-hidden="true">↓</span></a>
   <div class="progress" aria-hidden="true"></div>
   <footer>© Rohaan Sunil</footer>
 </div>
@@ -1342,6 +1355,19 @@ addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(u);}},{
     });
   });
 })();
+</script>
+<script>
+(function(){var fab=document.getElementById('nextfab');if(!fab)return;
+var ids=['about','experience','essec','ai','toolkit','contact'];
+var names={experience:'What I\u2019ve Done',essec:'Where I Learned',ai:'What I\u2019ve Built',toolkit:'What I Work With',contact:'Let\u2019s Connect'};
+var lab=fab.querySelector('.lbl'),arr=fab.querySelector('.arr'),cur=-1,q=false;
+function upd(){q=false;var y=innerHeight*0.4,idx=0;
+ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=y)idx=i;});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)idx=ids.length-1;
+if(idx===cur)return;cur=idx;
+if(idx>=ids.length-1){fab.href='#about';lab.textContent='Back to top';arr.textContent='\u2191';}
+else{var n=ids[idx+1];fab.href='#'+n;lab.textContent='Next: '+names[n];arr.textContent='\u2193';}}
+addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 <script data-goatcounter="https://rodragon29.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
