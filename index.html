@@ -714,29 +714,23 @@ footer{padding-bottom:84px}
 @media (max-width:520px){.carousel .car-side{width:44px;height:44px;font-size:20px}}
 @media (max-width:980px){.carousel .car-side{top:calc(100% - 178px)}}
 .xr .stat{background:none!important}
-/* centred carousel: current card in the middle, slim titled slivers of both neighbours */
-.carousel{--pk:64px;--gp:20px;max-width:calc(640px + 2*(var(--pk) + var(--gp)));margin:0 auto}
+/* centred carousel: current card in the middle, dulled real preview of both neighbours */
+.carousel{--pk:96px;--gp:20px;max-width:calc(640px + 2*(var(--pk) + var(--gp)));margin:0 auto}
 .flips.car{gap:var(--gp);padding:8px 0 14px;margin:0}
 .flips.car .flip{flex:0 0 calc(100% - 2*(var(--pk) + var(--gp)));scroll-snap-align:center;scroll-snap-stop:always;position:relative}
 .flips.car .flip.ghost{scroll-snap-align:center;cursor:default}
-.flips.car .flip:not(.cur) .flip-inner{opacity:.45}
+.flips.car .flip:not(.cur) .flip-inner{opacity:.5}
 .flips.car .flip:not(.cur){cursor:pointer}
-.flips.car .flip:not(.cur)::after{content:attr(data-t);position:absolute;top:0;bottom:0;width:var(--pk);z-index:4;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.01em;color:#0F4F4B;background:rgba(220,234,219,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:18px 0;box-sizing:border-box}
-.flips.car .flip.before::after{right:0;border-radius:0 28px 28px 0}
-.flips.car .flip.after::after{left:0;border-radius:28px 0 0 28px;transform:rotate(180deg)}
-.flips.car .flip.before::after{transform:rotate(180deg)}
-.flips.car .flip.after::after{transform:none}
-.carousel .car-side.prev{left:-66px}.carousel .car-side.next{right:-66px}
+.carousel .car-side.prev{left:-60px}.carousel .car-side.next{right:-60px}
 .car-ctl{min-height:52px}
 @media (max-width:980px){
-  .carousel{--pk:44px;--gp:16px}
+  .carousel{--pk:72px;--gp:16px}
   .carousel .car-side{top:auto;bottom:0}
   .carousel .car-side.prev{left:calc(50% - 122px)}
   .carousel .car-side.next{right:calc(50% - 122px)}
 }
 @media (max-width:520px){
-  .carousel{--pk:30px;--gp:12px}
-  .flips.car .flip:not(.cur)::after{font-size:12.5px;padding:12px 0}
+  .carousel{--pk:40px;--gp:12px}
   .carousel .car-side{width:44px;height:44px}
 }
 </style>
