@@ -701,6 +701,18 @@ footer{padding-bottom:84px}
 @media (max-width:520px){.flips.car{gap:14px}.flips.car .flip{flex-basis:86%}.flips.car::after{flex-basis:14%}.car-btn{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.flips.car .flip-inner{transition:none}}
 #ai .flips.car .face.front .cover{object-fit:contain}
+
+/* arrows at the sides of the card, ghost of the first card at the end */
+.flips.car::after{display:none}
+.flips.car .flip.ghost{scroll-snap-align:none;scroll-snap-stop:normal;position:relative;cursor:pointer}
+.flips.car .flip.ghost .ghost-hit{position:absolute;inset:0;z-index:5;background:transparent;border:0;padding:0;cursor:pointer;border-radius:28px}
+.carousel .car-side{position:absolute;top:calc(50% - 40px);z-index:6;width:52px;height:52px;background:#FFFBF2;color:#0F4F4B;border:0;box-shadow:0 8px 22px rgba(0,0,0,.35);font-size:24px}
+.carousel .car-side:hover{background:#DCEADB;color:#0F4F4B;transform:scale(1.08)}
+.carousel .car-side.prev{left:-26px}.carousel .car-side.next{right:-26px}
+.car-ctl{margin-top:4px}
+@media (max-width:980px){.carousel .car-side.prev{left:6px}.carousel .car-side.next{right:6px}}
+@media (max-width:520px){.carousel .car-side{width:44px;height:44px;font-size:20px}}
+@media (max-width:980px){.carousel .car-side{top:calc(100% - 178px)}}
 </style>
 </head>
 <body>
@@ -1495,9 +1507,18 @@ addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd);}}
     track.classList.add('car'); track.setAttribute('role','region'); track.setAttribute('aria-roledescription','carousel'); track.setAttribute('tabindex','0');
     track.setAttribute('aria-label',(track.closest('#ai')?'Projects':'Client projects')+', '+cards.length+' cards');
     var ctl=document.createElement('div'); ctl.className='car-ctl';
-    ctl.innerHTML='<button class="car-btn" type="button" aria-label="Previous card">\u2190</button><div class="car-dots"></div><button class="car-btn" type="button" aria-label="Next card">\u2192</button>';
+    ctl.innerHTML='<div class="car-dots"></div>';
     wrap.appendChild(ctl);
-    var prev=ctl.children[0], dotsBox=ctl.children[1], next=ctl.children[2], dots=[];
+    var prev=document.createElement('button'), next=document.createElement('button');
+    prev.type=next.type='button'; prev.className='car-btn car-side prev'; next.className='car-btn car-side next';
+    prev.setAttribute('aria-label','Previous card'); next.setAttribute('aria-label','Next card'); prev.textContent='\u2190'; next.textContent='\u2192';
+    wrap.appendChild(prev); wrap.appendChild(next);
+    var dotsBox=ctl.children[0], dots=[];
+    var ghost=cards[0].cloneNode(true); ghost.classList.add('ghost'); ghost.classList.remove('cur','pre','in'); ghost.removeAttribute('aria-label'); ghost.setAttribute('aria-hidden','true');
+    [].forEach.call(ghost.querySelectorAll('[id]'),function(n){n.removeAttribute('id');});
+    ghost.querySelector('.flip-inner').setAttribute('inert','');
+    var hit=document.createElement('button'); hit.type='button'; hit.className='ghost-hit'; hit.tabIndex=-1; hit.setAttribute('aria-hidden','true'); hit.addEventListener('click',function(){go(0);});
+    ghost.appendChild(hit); track.appendChild(ghost);
     cards.forEach(function(c,i){var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Go to card '+(i+1)+' of '+cards.length); d.addEventListener('click',function(){go(i);}); dotsBox.appendChild(d); dots.push(d);});
     var cur=0, q=false;
     function left(i){return cards[i].offsetLeft-cards[0].offsetLeft;}
