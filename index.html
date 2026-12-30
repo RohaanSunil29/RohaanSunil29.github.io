@@ -573,6 +573,33 @@ nav a:hover,nav a.active{color:var(--ink);text-decoration-color:var(--ink)}
 .next span{display:inline-block;transition:transform .25s ease}
 .next:hover span{transform:translateY(3px)}
 @media (max-width:860px){.ch-open{padding:72px 0 24px}}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise2{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes photoin{from{opacity:0;transform:translateX(28px) scale(.98)}to{opacity:1;transform:none}}
+  .hero h1{animation:rise2 .9s cubic-bezier(.2,.7,.2,1) .05s both}
+  .hero .tagline{animation:rise2 .9s cubic-bezier(.2,.7,.2,1) .4s both}
+  .hero .lede{animation:rise2 .9s cubic-bezier(.2,.7,.2,1) .75s both}
+  .hero .cta{animation:rise2 .9s cubic-bezier(.2,.7,.2,1) 1s both}
+  .hero .readout{animation:rise2 .9s cubic-bezier(.2,.7,.2,1) 1.2s both}
+  .hero-photo{animation:photoin 1.1s cubic-bezier(.2,.7,.2,1) .5s both}
+  /* chapter openers: kicker, title unmasks, line draws, bridge follows */
+  @keyframes unmask{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(40px)}to{opacity:1;clip-path:inset(0 0 -25% 0);transform:none}}
+  @keyframes draw{from{transform:scaleX(0)}to{transform:none}}
+  .ch-open.pre{opacity:1;transform:none}
+  .ch-open.pre>*{opacity:0}
+  .ch-open.in{animation:none}
+  .ch-open.in .ch-kicker{animation:reveal .8s cubic-bezier(.2,.7,.2,1) backwards}
+  .ch-open.in h2{animation:unmask 1s cubic-bezier(.2,.7,.2,1) .12s backwards}
+  .ch-open.in h2::after{transform-origin:left;animation:draw .7s cubic-bezier(.2,.7,.2,1) .7s backwards}
+  .ch-open.in .bridge{animation:reveal .9s cubic-bezier(.2,.7,.2,1) .55s backwards}
+  /* pop-ups ease in */
+  @keyframes dpop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+  @keyframes dfade{from{opacity:0}}
+  dialog.cs[open]{animation:dpop .35s cubic-bezier(.2,.7,.2,1)}
+  dialog.cs[open]::backdrop{animation:dfade .3s ease}
+}
 </style>
 </head>
 <body>
@@ -1197,7 +1224,7 @@ document.querySelectorAll('.ct[data-copy]').forEach(function(b){
   var els=[].slice.call(document.querySelectorAll('.ch-open,.xr,.flip,.case:not(.cs-body),.skill-card,.tools-wrap,.school'));
   var vh=window.innerHeight||800;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px'});
-  els.forEach(function(e){ if(e.getBoundingClientRect().top>vh){ e.classList.add('pre'); io.observe(e); } });
+  els.forEach(function(e){ if(e.getBoundingClientRect().top>vh){ if(e.classList.contains('flip')||e.classList.contains('case')){var sb=[].slice.call(e.parentNode.children).filter(function(x){return x.classList.contains('flip')||x.classList.contains('case');});var ix=sb.indexOf(e);if(ix>0)e.style.animationDelay=(ix*0.12)+'s';} e.classList.add('pre'); io.observe(e); } });
   setTimeout(function(){ els.forEach(function(e){ e.classList.remove('pre'); }); },8000);
 })();
 </script>
@@ -1255,6 +1282,30 @@ document.querySelectorAll('a[data-open]').forEach(function(a){a.addEventListener
 (function(){var b=document.querySelector('.progress');if(!b)return;var q=false;
 function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')';q=false;}
 addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
+</script>
+<script>
+(function(){
+  var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  if(reduce||!Element.prototype.animate) return;
+  document.querySelectorAll('details.more').forEach(function(d){
+    var s=d.querySelector('summary'), c=d.querySelector('.points'), busy=false;
+    if(!s||!c) return;
+    s.addEventListener('click',function(e){
+      e.preventDefault(); if(busy) return; busy=true;
+      c.style.overflow='hidden';
+      var ease='cubic-bezier(.2,.7,.2,1)';
+      if(!d.open){
+        d.open=true; var h=c.offsetHeight;
+        var a=c.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:420,easing:ease});
+        a.onfinish=a.oncancel=function(){c.style.overflow='';busy=false;};
+      }else{
+        var h2=c.offsetHeight;
+        var b=c.animate([{height:h2+'px',opacity:1},{height:'0px',opacity:0}],{duration:280,easing:'ease-in'});
+        b.onfinish=b.oncancel=function(){d.open=false;c.style.overflow='';busy=false;};
+      }
+    });
+  });
+})();
 </script>
 <script data-goatcounter="https://rodragon29.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
