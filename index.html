@@ -1300,7 +1300,7 @@ document.querySelectorAll('.ct[data-copy]').forEach(function(b){
   var els=[].slice.call(document.querySelectorAll('.ch-open,.xr,.flip,.case:not(.cs-body),.skill-card,.tools-wrap,.school'));
   var vh=window.innerHeight||800;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px'});
-  els.forEach(function(e){ if(e.getBoundingClientRect().top>vh){ if(e.classList.contains('flip')||e.classList.contains('case')){var sb=[].slice.call(e.parentNode.children).filter(function(x){return x.classList.contains('flip')||x.classList.contains('case');});var ix=sb.indexOf(e);if(ix>0)e.style.animationDelay=(ix*0.12)+'s';} e.classList.add('pre'); io.observe(e); } });
+  els.forEach(function(e){ if(true){ if(e.classList.contains('flip')||e.classList.contains('case')){var sb=[].slice.call(e.parentNode.children).filter(function(x){return x.classList.contains('flip')||x.classList.contains('case');});var ix=sb.indexOf(e);if(ix>0)e.style.animationDelay=(ix*0.12)+'s';} e.classList.add('pre'); io.observe(e); } });
   setTimeout(function(){ els.forEach(function(e){ e.classList.remove('pre'); }); },8000);
 })();
 </script>
@@ -1339,11 +1339,11 @@ document.querySelectorAll('.ct[data-copy]').forEach(function(b){
   /* count-up numbers */
   var counts=[].slice.call(document.querySelectorAll('.count'));
   var cObs=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;cObs.unobserve(en.target);var el=en.target,to=+el.getAttribute('data-to'),suf=el.getAttribute('data-suffix')||'',t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1100),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.6});
-  counts.forEach(function(c){if(c.getBoundingClientRect().top>vh)cObs.observe(c);});
+  counts.forEach(function(c){cObs.observe(c);});
   /* charts draw in */
   var charts=[].slice.call(document.querySelectorAll('.chart'));
   var chObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('armed');chObs.unobserve(en.target);}});},{threshold:.35});
-  charts.forEach(function(c){if(c.getBoundingClientRect().top>vh){c.classList.add('armed');chObs.observe(c);}});
+  charts.forEach(function(c){c.classList.add('armed');chObs.observe(c);});
   setTimeout(function(){charts.forEach(function(c){c.classList.remove('armed');});},10000);
 })();
 </script>
