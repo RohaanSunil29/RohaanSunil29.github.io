@@ -527,6 +527,52 @@ a{text-decoration-color:var(--ink)}
   nav ul{gap:12px}nav a{font-size:13.5px}
   .xr .stats{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ---------- deep teal story theme ---------- */
+:root{--bg:#0F4F4B;--bg-deep:#0B3B38;--glow:#17655F;--ink:#FFFBF2;--muted:#BFD8D0;--line:rgba(255,251,242,.22);--chip:rgba(255,251,242,.10);--accent:#FFFBF2;--accent-soft:rgba(255,251,242,.09);--accent-ink:#0F4F4B;color-scheme:dark}
+html{background:#0F4F4B;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body::before{display:none}
+/* cards, pop-ups and chips stay light, like paper on the teal page */
+.flip,dialog.cs,.ct,.bubbles a,.tpill,.edu-chips span{--ink:#1C1B18;--muted:#5E594F;--line:rgba(28,27,24,.12);--chip:rgba(28,27,24,.06);--accent:#1C1B18;--accent-soft:rgba(28,27,24,.07);--accent-ink:#FFFBF2;--bg:#FFFBF2;--bg-deep:#ECE2D0;color:#1C1B18}
+.hero h1 em{color:#A8E0C4}
+.hero-photo::before{background:rgba(255,251,242,.10)}
+.sec-head h2::after,.ch-open h2::after{background:var(--ink)}
+nav a{color:var(--muted)}
+nav a:hover,nav a.active{color:var(--ink);text-decoration-color:var(--ink)}
+/* page-level buttons: cream on teal */
+.hero .btn,.contact .btn,.xr details.more summary{background:transparent!important;border:1.5px solid #FFFBF2!important;color:#FFFBF2!important}
+.hero .btn.primary,.contact .btn.primary{background:#FFFBF2!important;border-color:#FFFBF2!important;color:#0F4F4B!important;font-weight:600}
+.hero .btn:hover,.contact .btn:hover,.xr details.more summary:hover{background:#FFFBF2!important;border-color:#FFFBF2!important;color:#0F4F4B!important}
+.hero .btn.primary:hover,.contact .btn.primary:hover{background:#DCEADB!important;border-color:#DCEADB!important}
+@media (prefers-reduced-motion:no-preference){.hero .btn:hover,.contact .btn:hover,.xr details.more summary:hover{box-shadow:0 8px 18px rgba(0,0,0,.28)}}
+/* experience ledger on teal */
+.xr{border-top-color:var(--line)}
+.xr .stat{background:rgba(255,251,242,.07)}
+.xr-side img{background:#FFFBF2;padding:5px 9px;height:40px;border-radius:8px}
+#role-sg{--rc:#8FB0FF}#role-st{--rc:#A3B2FF}#role-bc{--rc:#FF8A4C}#role-dc{--rc:#A6D55B}
+#role-sg .xr-co{background:linear-gradient(90deg,#8FB0FF 0%,#FF8F6B 100%);-webkit-background-clip:text;background-clip:text}
+#role-sg .stat::before{background:linear-gradient(180deg,#8FB0FF,#FF8F6B)}
+.cert-line .ck{background:#DCEADB;color:#0F4F4B}
+.ring .val{stroke:#FFFBF2}
+.school:first-child,.school:last-child{border-top:3px solid var(--ink)}
+.edu2{grid-template-columns:minmax(0,1fr)}
+.edu-sec .school{max-width:640px}
+/* chapters */
+.chapter{position:relative}
+.ch-open{padding:96px 0 32px}
+.ch-open .ch-kicker{font-style:italic;color:var(--muted);font-size:18px;margin:0 0 10px}
+.ch-open h2{font-size:clamp(46px,8vw,92px);font-weight:600;letter-spacing:-.02em;line-height:1}
+.ch-open h2::after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin-top:22px}
+.ch-open .bridge{margin-top:20px;font-size:clamp(19px,2.2vw,25px);line-height:1.4;max-width:30em;color:var(--muted)}
+#experience,#ai,#toolkit{padding-top:0}
+.edu-sec{padding-block:8px 24px}
+.sub-title{font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.01em;margin-top:24px}
+.next-wrap{margin:40px 0 0}
+.next{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:20px;font-style:italic;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+.next span{display:inline-block;transition:transform .25s ease}
+.next:hover span{transform:translateY(3px)}
+@media (max-width:860px){.ch-open{padding:72px 0 24px}}
 </style>
 </head>
 <body>
@@ -536,11 +582,10 @@ a{text-decoration-color:var(--ink)}
 <div class="wrap">
   <nav aria-label="Main">
     <ul>
+      <li><a href="#essec">ESSEC</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#work"><span class="long">Client Work</span><span class="short">Clients</span></a></li>
-      <li><a href="#ai"><span class="long">Personal Projects</span><span class="short">Personal</span></a></li>
+      <li><a href="#ai"><span class="long">Personal Projects</span><span class="short">Projects</span></a></li>
       <li><a href="#toolkit">Skills</a></li>
-      <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -551,7 +596,8 @@ a{text-decoration-color:var(--ink)}
     <div class="intro">
       <p class="lede"><strong>ESSEC Grande École</strong> graduate with two years in Market and Consumer Insights at <strong>Saint-Gobain</strong> and <strong>Stellantis</strong>, building Dashboards and Go-to-Market Plans that teams actually use.</p>
       <div class="cta">
-        <a class="btn primary sm" href="#contact">Contact</a>
+        <a class="btn primary sm" href="#essec">Start the Story <span class="ar ar-d" aria-hidden="true">↓</span></a>
+        <a class="btn sm" href="#contact">Contact</a>
         <a class="btn sm" href="Rohaan_Sunil_CV.pdf" target="_blank" rel="noopener" aria-label="Download CV">CV <span class="ar ar-d" aria-hidden="true">↓</span></a>
         <a class="btn icon" href="https://www.linkedin.com/in/rohaansunil" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="li" aria-hidden="true" viewBox="0 0 1125 1125"><rect x="112" y="112" width="900" height="900" rx="95" fill="none" stroke="currentColor" stroke-width="75"/><circle cx="300" cy="300" r="75" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M225 450h150v450H225zM450 450h150v65c40-45 80-65 128-65 132 0 172 90 172 230v220H750V690c0-75-15-110-70-110-60 0-80 35-80 120v200H450z"/></svg></a>
       </div>
@@ -567,107 +613,23 @@ a{text-decoration-color:var(--ink)}
 
   </header>
 
-  <section id="experience">
-    <div class="sec-head">
-      <div>
-        <h2>Work Experience</h2>
-      </div>
-    </div>
-
-    <div class="xr-list">
-      <article class="xr" id="role-sg">
-        <div class="xr-side"><img src="images/logo-saint-gobain.png" alt="" height="30"><p class="xr-co">Saint-Gobain</p><p class="xr-when">Aug 2024 – Aug 2026<br>La Défense, France</p></div>
-        <div class="xr-main">
-          <h3 class="xr-role">Assistant International Market Manager</h3><p class="team">Concrete Works · Construction Chemicals</p>
-          <div class="stats">
-          <div class="stat"><b><span class="count" data-to="25" data-suffix="+">25+</span></b><span>countries analysed for Go-to-Market and product strategy</span></div>
-          <div class="stat"><b><span class="count" data-to="400" data-suffix="+">400+</span></b><span>products benchmarked to reveal portfolio gaps</span></div>
-          <div class="stat"><b><span class="count" data-to="20" data-suffix="+">20+</span></b><span>stakeholders trained across 5 countries</span></div>
+  <div class="chapter" id="essec">
+  <div class="ch-open"><p class="ch-kicker">Paris · 2023 – 2026</p><h2>ESSEC</h2><p class="bridge">A Grande École master in Paris, with client projects alongside</p></div>
+  <section class="edu-sec"><div class="edu2"><article class="school">
+        <div class="school-top">
+          <div>
+            <h3>ESSEC Business School</h3>
+            <p class="loc">France · 2023 – 2026</p>
+          </div>
+          <div class="ring" role="img" aria-label="GPA 16.03 out of 20">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="34"/><circle class="val" cx="40" cy="40" r="34" style="stroke-dasharray:213.6;stroke-dashoffset:42.4"/></svg>
+            <span><b>16.03</b><small>/ 20 GPA</small></span>
+          </div>
         </div>
-          <details class="more">
-          <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
-          <ul class="points">
-            <li>Analysed concrete works <strong>markets and competitors across 25+ countries</strong> to shape <strong>Go-to-Market and product strategies</strong>.</li>
-            <li>Built a <strong>product matrix of 400+ products</strong> across 50 categories and 4 brands, benchmarked against competitors to reveal <strong>portfolio gaps</strong>.</li>
-            <li>Created <strong>country ID cards</strong> combining market overview, growth segments, portfolio gaps and actions, <strong>now used by 5 countries</strong>.</li>
-            <li>Built monthly <strong>Performance Dashboards</strong> on sales, margins and products, helping <strong>10+ countries</strong> set data-driven actions.</li>
-            <li>Led research on <strong>cathodic protection</strong> and <strong>structural strengthening</strong>, and <strong>trained 20+ stakeholders across 5 countries</strong>.</li>
-            <li>Ran a <strong>competitive benchmark in construction chemicals</strong> with the Sustainability team to guide <strong>product innovation priorities</strong>.</li>
-            <li>Sourced <strong>external agencies</strong>, comparing three providers for a <strong>tailored market report</strong> and new internal deck templates.</li>
-          </ul>
-          <div class="tags"><span class="tag">Market Analysis</span><span class="tag">Competitor Benchmarking</span><span class="tag">Go-to-Market</span><span class="tag">Dashboards</span><span class="tag">Training</span><span class="tag">Vendor Management</span></div>
-        </details>
-        </div>
-      </article>
-      <article class="xr" id="role-st">
-        <div class="xr-side"><img src="images/logo-stellantis.png" alt="" height="30"><p class="xr-co">Stellantis</p><p class="xr-when">Jan 2024 – Jul 2024<br>Poissy, France</p></div>
-        <div class="xr-main">
-          <h3 class="xr-role">Consumer &amp; Market Insights Assistant</h3><p class="team">Brand Portfolio Team</p>
-          <div class="stats">
-          <div class="stat"><b><span class="count" data-to="20">20</span></b><span>KPIs built into the Brand Health Dashboard</span></div>
-          <div class="stat"><b><span class="count" data-to="6">6</span></b><span>countries tracked, from awareness to loyalty</span></div>
-          <div class="stat"><b><span class="count" data-to="6">6</span></b><span>customer profiles in a segmentation study</span></div>
-        </div>
-          <details class="more">
-          <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
-          <ul class="points">
-            <li>Led a <strong>Brand Health Dashboard</strong> tracking <strong>20 KPIs across 6 countries</strong>, from awareness through consideration to loyalty.</li>
-            <li>Worked with the data analytics team on a <strong>customer segmentation study</strong> (6 profiles) to understand why customers <strong>switched to competing brands</strong>.</li>
-            <li>Partnered with <strong>Product and CRM teams</strong> on marketing mix and targeting, including a <strong>bundle pricing strategy piloted by Citroën</strong>.</li>
-            <li>Ran <strong>Consumer Insights research</strong> across several brands to sharpen their <strong>positioning</strong>.</li>
-          </ul>
-          <div class="tags"><span class="tag">Brand Tracking</span><span class="tag">Segmentation</span><span class="tag">Pricing</span><span class="tag">CRM</span><span class="tag">Positioning</span></div>
-        </details>
-        </div>
-      </article>
-      <article class="xr" id="role-bc">
-        <div class="xr-side"><img src="images/logo-bouygues-construction.png" alt="" height="30"><p class="xr-co">Bouygues Construction</p><p class="xr-when">Jan 2025 – Jun 2025<br>Cergy, France</p></div>
-        <div class="xr-main">
-          <h3 class="xr-role">External Consultant</h3><p class="team">Sustainability and Circular Construction</p>
-          <div class="stats">
-          <div class="stat"><b><span class="count" data-to="20" data-suffix="+">20+</span></b><span>in-depth stakeholder interviews</span></div>
-          <div class="stat"><b><span class="count" data-to="100" data-suffix="+">100+</span></b><span>survey responses analysed</span></div>
-          <div class="stat"><b><span class="count" data-to="5">5</span></b><span>stakeholder groups mapped</span></div>
-        </div>
-          <details class="more">
-          <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
-          <ul class="points">
-            <li>Researched how to make <strong>low-tech building solutions</strong> more desirable to the people who decide whether they get built.</li>
-            <li>Mapped <strong>five stakeholder groups</strong>, from project owners to end users, and ran <strong>expert interviews</strong> and a <strong>questionnaire</strong> to understand their priorities and barriers.</li>
-            <li>Scored five solutions on <strong>performance against stakeholder priorities</strong>, revealing a gap between the best performers and the solutions stakeholders preferred.</li>
-            <li>Built <strong>stakeholder-specific engagement strategies</strong> and a <strong>reusable stakeholder database</strong> for the client.</li>
-          </ul>
-          <div class="tags"><span class="tag">Stakeholder Research</span><span class="tag">Expert Interviews</span><span class="tag">Survey Design</span><span class="tag">Circular Economy</span></div>
-        </details>
-        </div>
-      </article>
-      <article class="xr" id="role-dc">
-        <div class="xr-side"><img src="images/logo-180dc.png" alt="" height="30"><p class="xr-co">180 Degrees Consulting</p><p class="xr-when">Aug 2023 – Aug 2024<br>Cergy, France</p></div>
-        <div class="xr-main">
-          <h3 class="xr-role">Operations &amp; Recruitment Director</h3><p class="team">Student Consultancy for Non-Profits and Social Enterprises</p>
-          <div class="stats">
-          <div class="stat"><b><span class="count" data-to="15">15</span></b><span>new consultants recruited for the chapter</span></div>
-          <div class="stat"><b><span class="count" data-to="3">3</span></b><span>verticals run: marketing, consulting and recruitment</span></div>
-        </div>
-          <details class="more">
-          <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
-          <ul class="points">
-            <li>Led <strong>recruitment</strong> for the chapter, bringing in <strong>around 15 new consultants</strong>.</li>
-            <li>Managed <strong>operations</strong> across marketing, consulting and recruitment, and helped shape the chapter’s <strong>strategic plan</strong> with the board.</li>
-            <li>Previously <strong>Consultant and Branch Head</strong> of the 180DC chapter at NITK.</li>
-          </ul>
-        </details>
-        </div>
-      </article>
-    </div>
-  </section>
-
+        <div class="edu-chips"><span>Grande École - Master in Management</span><span>Global Circular Economy Chair</span><span>Operations Director, 180 Degrees Consulting</span></div>
+      </article></div></section>
   <section id="work">
-    <div class="sec-head">
-      <div>
-        <h2>Client Work</h2>
-      </div>
-    </div>
+    <div class="sec-head"><div><h3 class="sub-title">Client Work</h3></div></div>
 
     <div class="flips">
       <article class="flip" aria-label="Analysing the Desirability of Low-Tech Solutions" style="--c:#F3D9BF;--ci:#9C4A14">
@@ -832,13 +794,104 @@ a{text-decoration-color:var(--ink)}
       </article>
     </div>
   </section>
+  <p class="next-wrap"><a class="next" href="#experience">Next: Experience <span aria-hidden="true">↓</span></a></p>
+  </div>
+
+  <section id="experience">
+    <div class="ch-open"><p class="ch-kicker">Inside real teams</p><h2>Experience</h2><p class="bridge">Time inside marketing teams at Saint-Gobain and Stellantis, working on live data and real decisions</p></div>
+
+    <div class="xr-list">
+      <article class="xr" id="role-sg">
+        <div class="xr-side"><img src="images/logo-saint-gobain.png" alt="" height="30"><p class="xr-co">Saint-Gobain</p><p class="xr-when">Aug 2024 – Aug 2026<br>La Défense, France</p></div>
+        <div class="xr-main">
+          <h3 class="xr-role">Assistant International Market Manager</h3><p class="team">Concrete Works · Construction Chemicals</p>
+          <div class="stats">
+          <div class="stat"><b><span class="count" data-to="25" data-suffix="+">25+</span></b><span>countries analysed for Go-to-Market and product strategy</span></div>
+          <div class="stat"><b><span class="count" data-to="400" data-suffix="+">400+</span></b><span>products benchmarked to reveal portfolio gaps</span></div>
+          <div class="stat"><b><span class="count" data-to="20" data-suffix="+">20+</span></b><span>stakeholders trained across 5 countries</span></div>
+        </div>
+          <details class="more">
+          <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
+          <ul class="points">
+            <li>Analysed concrete works <strong>markets and competitors across 25+ countries</strong> to shape <strong>Go-to-Market and product strategies</strong>.</li>
+            <li>Built a <strong>product matrix of 400+ products</strong> across 50 categories and 4 brands, benchmarked against competitors to reveal <strong>portfolio gaps</strong>.</li>
+            <li>Created <strong>country ID cards</strong> combining market overview, growth segments, portfolio gaps and actions, <strong>now used by 5 countries</strong>.</li>
+            <li>Built monthly <strong>Performance Dashboards</strong> on sales, margins and products, helping <strong>10+ countries</strong> set data-driven actions.</li>
+            <li>Led research on <strong>cathodic protection</strong> and <strong>structural strengthening</strong>, and <strong>trained 20+ stakeholders across 5 countries</strong>.</li>
+            <li>Ran a <strong>competitive benchmark in construction chemicals</strong> with the Sustainability team to guide <strong>product innovation priorities</strong>.</li>
+            <li>Sourced <strong>external agencies</strong>, comparing three providers for a <strong>tailored market report</strong> and new internal deck templates.</li>
+          </ul>
+          <div class="tags"><span class="tag">Market Analysis</span><span class="tag">Competitor Benchmarking</span><span class="tag">Go-to-Market</span><span class="tag">Dashboards</span><span class="tag">Training</span><span class="tag">Vendor Management</span></div>
+        </details>
+        </div>
+      </article>
+      <article class="xr" id="role-st">
+        <div class="xr-side"><img src="images/logo-stellantis.png" alt="" height="30"><p class="xr-co">Stellantis</p><p class="xr-when">Jan 2024 – Jul 2024<br>Poissy, France</p></div>
+        <div class="xr-main">
+          <h3 class="xr-role">Consumer &amp; Market Insights Assistant</h3><p class="team">Brand Portfolio Team</p>
+          <div class="stats">
+          <div class="stat"><b><span class="count" data-to="20">20</span></b><span>KPIs built into the Brand Health Dashboard</span></div>
+          <div class="stat"><b><span class="count" data-to="6">6</span></b><span>countries tracked, from awareness to loyalty</span></div>
+          <div class="stat"><b><span class="count" data-to="6">6</span></b><span>customer profiles in a segmentation study</span></div>
+        </div>
+          <details class="more">
+          <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
+          <ul class="points">
+            <li>Led a <strong>Brand Health Dashboard</strong> tracking <strong>20 KPIs across 6 countries</strong>, from awareness through consideration to loyalty.</li>
+            <li>Worked with the data analytics team on a <strong>customer segmentation study</strong> (6 profiles) to understand why customers <strong>switched to competing brands</strong>.</li>
+            <li>Partnered with <strong>Product and CRM teams</strong> on marketing mix and targeting, including a <strong>bundle pricing strategy piloted by Citroën</strong>.</li>
+            <li>Ran <strong>Consumer Insights research</strong> across several brands to sharpen their <strong>positioning</strong>.</li>
+          </ul>
+          <div class="tags"><span class="tag">Brand Tracking</span><span class="tag">Segmentation</span><span class="tag">Pricing</span><span class="tag">CRM</span><span class="tag">Positioning</span></div>
+        </details>
+        </div>
+      </article>
+      <article class="xr" id="role-bc">
+        <div class="xr-side"><img src="images/logo-bouygues-construction.png" alt="" height="30"><p class="xr-co">Bouygues Construction</p><p class="xr-when">Jan 2025 – Jun 2025<br>Cergy, France</p></div>
+        <div class="xr-main">
+          <h3 class="xr-role">External Consultant</h3><p class="team">Sustainability and Circular Construction</p>
+          <div class="stats">
+          <div class="stat"><b><span class="count" data-to="20" data-suffix="+">20+</span></b><span>in-depth stakeholder interviews</span></div>
+          <div class="stat"><b><span class="count" data-to="100" data-suffix="+">100+</span></b><span>survey responses analysed</span></div>
+          <div class="stat"><b><span class="count" data-to="5">5</span></b><span>stakeholder groups mapped</span></div>
+        </div>
+          <details class="more">
+          <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
+          <ul class="points">
+            <li>Researched how to make <strong>low-tech building solutions</strong> more desirable to the people who decide whether they get built.</li>
+            <li>Mapped <strong>five stakeholder groups</strong>, from project owners to end users, and ran <strong>expert interviews</strong> and a <strong>questionnaire</strong> to understand their priorities and barriers.</li>
+            <li>Scored five solutions on <strong>performance against stakeholder priorities</strong>, revealing a gap between the best performers and the solutions stakeholders preferred.</li>
+            <li>Built <strong>stakeholder-specific engagement strategies</strong> and a <strong>reusable stakeholder database</strong> for the client.</li>
+          </ul>
+          <div class="tags"><span class="tag">Stakeholder Research</span><span class="tag">Expert Interviews</span><span class="tag">Survey Design</span><span class="tag">Circular Economy</span></div>
+        </details>
+        </div>
+      </article>
+      <article class="xr" id="role-dc">
+        <div class="xr-side"><img src="images/logo-180dc.png" alt="" height="30"><p class="xr-co">180 Degrees Consulting</p><p class="xr-when">Aug 2023 – Aug 2024<br>Cergy, France</p></div>
+        <div class="xr-main">
+          <h3 class="xr-role">Operations &amp; Recruitment Director</h3><p class="team">Student Consultancy for Non-Profits and Social Enterprises</p>
+          <div class="stats">
+          <div class="stat"><b><span class="count" data-to="15">15</span></b><span>new consultants recruited for the chapter</span></div>
+          <div class="stat"><b><span class="count" data-to="3">3</span></b><span>verticals run: marketing, consulting and recruitment</span></div>
+        </div>
+          <details class="more">
+          <summary><span class="when-closed">See All Responsibilities</span><span class="when-open">Hide Responsibilities</span></summary>
+          <ul class="points">
+            <li>Led <strong>recruitment</strong> for the chapter, bringing in <strong>around 15 new consultants</strong>.</li>
+            <li>Managed <strong>operations</strong> across marketing, consulting and recruitment, and helped shape the chapter’s <strong>strategic plan</strong> with the board.</li>
+          </ul>
+        </details>
+        </div>
+      </article>
+    </div>
+    <p class="next-wrap"><a class="next" href="#ai">Next: Personal Projects <span aria-hidden="true">↓</span></a></p>
+  </section>
+
+  
 
   <section id="ai">
-    <div class="sec-head">
-      <div>
-        <h2>Personal Projects</h2>
-      </div>
-    </div>
+    <div class="ch-open"><p class="ch-kicker">Built on the side</p><h2>Personal Projects</h2><p class="bridge">Projects that answer a real question with data and AI, from GA4 analytics to AI workflows</p></div>
 
     <div class="flips">
       <article class="flip" aria-label="GA4 E-Commerce Analytics" style="--c:#CFE5DF;--ci:#0F4F4B">
@@ -1068,14 +1121,11 @@ a{text-decoration-color:var(--ink)}
         </div>
       </div>
     </dialog>
+    <p class="next-wrap"><a class="next" href="#toolkit">Next: Skills &amp; Tools <span aria-hidden="true">↓</span></a></p>
   </section>
 
   <section id="toolkit">
-    <div class="sec-head">
-      <div>
-        <h2>Skills &amp; Tools</h2>
-      </div>
-    </div>
+    <div class="ch-open"><p class="ch-kicker">Behind the work</p><h2>Skills &amp; Tools</h2><p class="bridge">The skills, tools and certifications used along the way</p></div>
     <div class="kit2 skill-card">
       <div class="kgroup">
         <span class="k">Skills</span>
@@ -1103,41 +1153,10 @@ a{text-decoration-color:var(--ink)}
         <a class="cert-line" href="certificates/mckinsey-forward.pdf" target="_blank" rel="noopener"><span class="ck" aria-hidden="true">✓</span><b>McKinsey.org · Forward Program</b><small>↗</small></a>
       </div>
     </div>
+    <p class="next-wrap"><a class="next" href="#contact">Next: Let’s Connect <span aria-hidden="true">↓</span></a></p>
   </section>
 
-  <section id="education">
-    <div class="sec-head">
-      <div><h2>Education</h2></div>
-    </div>
-    <div class="edu2">
-      <article class="school">
-        <div class="school-top">
-          <div>
-            <h3>ESSEC Business School</h3>
-            <p class="loc">France · 2023 – 2026</p>
-          </div>
-          <div class="ring" role="img" aria-label="GPA 16.03 out of 20">
-            <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="34"/><circle class="val" cx="40" cy="40" r="34" style="stroke-dasharray:213.6;stroke-dashoffset:42.4"/></svg>
-            <span><b>16.03</b><small>/ 20 GPA</small></span>
-          </div>
-        </div>
-        <div class="edu-chips"><span>Grande École - Master in Management</span><span>Global Circular Economy Chair</span><span>Operations Director, 180 Degrees Consulting</span></div>
-      </article>
-      <article class="school">
-        <div class="school-top">
-          <div>
-            <h3>National Institute of Technology Karnataka</h3>
-            <p class="loc">India · 2019 – 2023</p>
-          </div>
-          <div class="ring" role="img" aria-label="CGPA 8.36 out of 10">
-            <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="34"/><circle class="val" cx="40" cy="40" r="34" style="stroke-dasharray:213.6;stroke-dashoffset:35.0"/></svg>
-            <span><b>8.36</b><small>/ 10 CGPA</small></span>
-          </div>
-        </div>
-        <div class="edu-chips"><span>B.Tech, Chemical Engineering</span><span>Consultant and Branch Head, 180 Degrees Consulting</span></div>
-      </article>
-    </div>
-  </section>
+  
 
   <section id="contact" style="border-top:0">
     <div class="contact">
@@ -1175,7 +1194,7 @@ document.querySelectorAll('.ct[data-copy]').forEach(function(b){
 (function(){
   if(!('IntersectionObserver' in window)) return;
   try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
-  var els=[].slice.call(document.querySelectorAll('.xr,.flip,.case:not(.cs-body),.skill-card,.tools-wrap,.school'));
+  var els=[].slice.call(document.querySelectorAll('.ch-open,.xr,.flip,.case:not(.cs-body),.skill-card,.tools-wrap,.school'));
   var vh=window.innerHeight||800;
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(e){ if(e.getBoundingClientRect().top>vh){ e.classList.add('pre'); io.observe(e); } });
