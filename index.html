@@ -687,7 +687,7 @@ footer{padding-bottom:84px}
 .flips.car::after{content:"";flex:0 0 34%}
 .flips.car .flip{flex:0 0 min(640px,64%);scroll-snap-align:start;scroll-snap-stop:always}
 .flips.car .flip-inner{transition:transform .75s cubic-bezier(.2,.7,.2,1),opacity .35s ease}
-.flips.car .flip:not(.cur) .flip-inner{opacity:.5}
+.flips.car .flip:not(.cur) .flip-inner{opacity:.78}
 .flips.car:focus-visible{outline:3px solid #A8E0C4;outline-offset:4px;border-radius:20px}
 .car-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
 .car-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,251,242,.7);background:transparent;color:#FFFBF2;font-size:22px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-body);transition:background .2s,color .2s,transform .2s}
@@ -719,7 +719,7 @@ footer{padding-bottom:84px}
 .flips.car{gap:var(--gp);padding:8px 0 14px;margin:0}
 .flips.car .flip{flex:0 0 calc(100% - 2*(var(--pk) + var(--gp)));scroll-snap-align:center;scroll-snap-stop:always;position:relative}
 .flips.car .flip.ghost{scroll-snap-align:center;cursor:default}
-.flips.car .flip:not(.cur) .flip-inner{opacity:.5}
+.flips.car .flip:not(.cur) .flip-inner{opacity:.78}
 .flips.car .flip:not(.cur){cursor:pointer}
 .carousel .car-side.prev{left:-60px}.carousel .car-side.next{right:-60px}
 .car-ctl{min-height:52px}
@@ -1527,7 +1527,7 @@ ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBound
 var last=ids.length-1;
 if(vh+scrollY>=document.documentElement.scrollHeight-6)idx=last;
 var show=true;
-if(idx<last){var nx=document.getElementById(ids[idx+1]);if(nx&&nx.getBoundingClientRect().top<vh*0.8)show=false;}
+if(idx<last){var nx=document.getElementById(ids[idx+1]);if(nx){var t=nx.getBoundingClientRect().top;if(t<vh*0.8||t>vh*1.6)show=false;}}
 fab.classList.toggle('away',!show);
 if(show)fab.removeAttribute('aria-hidden');else fab.setAttribute('aria-hidden','true');
 fab.tabIndex=show?0:-1;
