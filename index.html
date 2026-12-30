@@ -687,7 +687,7 @@ footer{padding-bottom:84px}
 .flips.car::after{content:"";flex:0 0 34%}
 .flips.car .flip{flex:0 0 min(640px,64%);scroll-snap-align:start;scroll-snap-stop:always}
 .flips.car .flip-inner{transition:transform .75s cubic-bezier(.2,.7,.2,1),opacity .35s ease}
-.flips.car .flip:not(.cur) .flip-inner{opacity:.78}
+.flips.car .flip:not(.cur) .flip-inner{opacity:.5}
 .flips.car:focus-visible{outline:3px solid #A8E0C4;outline-offset:4px;border-radius:20px}
 .car-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
 .car-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,251,242,.7);background:transparent;color:#FFFBF2;font-size:22px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-body);transition:background .2s,color .2s,transform .2s}
@@ -719,7 +719,7 @@ footer{padding-bottom:84px}
 .flips.car{gap:var(--gp);padding:8px 0 14px;margin:0}
 .flips.car .flip{flex:0 0 calc(100% - 2*(var(--pk) + var(--gp)));scroll-snap-align:center;scroll-snap-stop:always;position:relative}
 .flips.car .flip.ghost{scroll-snap-align:center;cursor:default}
-.flips.car .flip:not(.cur) .flip-inner{opacity:.78}
+.flips.car .flip:not(.cur) .flip-inner{opacity:.5}
 .flips.car .flip:not(.cur){cursor:pointer}
 .carousel .car-side.prev{left:-60px}.carousel .car-side.next{right:-60px}
 .car-ctl{min-height:52px}
@@ -755,6 +755,9 @@ footer{padding-bottom:84px}
 #contact .contact-top p{font-size:clamp(15px,1.5vw,18px);white-space:normal;flex:1 1 300px}
 #contact .contact-top .btn{flex:0 0 auto}
 @media (min-width:861px){#contact .contact-top{flex-wrap:nowrap}}
+.flip{--c:#EFF6E7!important}
+.flip .face{background:#EFF6E7}
+#ai .flips.car .face.front .cover,#work .flips.car .face.front .cover{background:transparent}
 </style>
 </head>
 <body>
@@ -800,7 +803,7 @@ footer{padding-bottom:84px}
       <article class="flip" aria-label="AI-Powered Job Dashboard" style="--c:#CFE5DF;--ci:#0F4F4B">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-job-v2-s.webp" alt="AI-Powered Job Dashboard: 200,000+ job listings scanned, then triaged, scored, tracked and matched with a tailored CV" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-job-v2-c.webp" alt="AI-Powered Job Dashboard: 200,000+ job listings scanned, then triaged, scored, tracked and matched with a tailored CV" width="1200" height="650" loading="lazy">
             <span class="status">Claude Code Workflow</span>
             <h3>AI-Powered Job Dashboard</h3>
             <p class="hook">4 AI agents <em>score every role for fit</em> and prepare each application, from hundreds of career pages scanned daily.</p>
@@ -824,7 +827,7 @@ footer{padding-bottom:84px}
       <article class="flip" aria-label="GA4 E-Commerce Analytics" style="--c:#CFE5DF;--ci:#0F4F4B">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-ga4-v8-s.webp" alt="Power BI funnel: 78% of visitors never view a product" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-ga4-v8-c.webp" alt="Power BI funnel: 78% of visitors never view a product" width="1200" height="650" loading="lazy">
             <span class="status">Data Project</span>
             <h3>GA4 E-Commerce Analytics</h3>
             <p class="hook">September sessions grew <em>42%</em> year over year, yet revenue barely moved. Why does this happen?</p>
@@ -846,7 +849,7 @@ footer{padding-bottom:84px}
       <article class="flip" aria-label="Competitor Overview" style="--c:#EFD6C8;--ci:#A8553B">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-ai-v4-s.webp" alt="Bar chart from an example competitive brief" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-ai-v4-c.webp" alt="Bar chart from an example competitive brief" width="1200" height="650" loading="lazy">
             <span class="status">Claude Skill</span>
             <h3>Competitor Overview</h3>
             <p class="hook">One request in, a <em>sourced</em> competitive brief out: rivals, pricing, positioning and what to do next.</p>
@@ -871,7 +874,7 @@ footer{padding-bottom:84px}
       <article class="flip" aria-label="Automated Weekly Sleep Report" style="--c:#DAD9EE;--ci:#3F3D86">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-health-v5-s.webp" alt="Weekly sleep report with sleep score, nights of 7 hours or more and REM share" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-health-v5-c.webp" alt="Weekly sleep report with sleep score, nights of 7 hours or more and REM share" width="1200" height="650" loading="lazy">
             <span class="status">AI Workflow</span>
             <h3>Automated Weekly Sleep Report</h3>
             <p class="hook">Health apps show a score, not what to change. Every Monday, a report built from <em>real</em> sleep data does.</p>
@@ -892,7 +895,7 @@ footer{padding-bottom:84px}
       <article class="flip" aria-label="Evidence-Graded Research Report" style="--c:#DDE5C8;--ci:#55682A">
         <div class="flip-inner">
           <div class="face front">
-            <img class="cover" src="images/cover-research-v4-s.webp" alt="First page of an example research report with numbered citations" width="1200" height="650" loading="lazy">
+            <img class="cover" src="images/cover-research-v4-c.webp" alt="First page of an example research report with numbered citations" width="1200" height="650" loading="lazy">
             <span class="status">Claude Code Workflow</span>
             <h3>Evidence-Graded Research Report</h3>
             <p class="hook">One topic in, a <em>fully cited</em> research report out, with every claim labelled by how strong its evidence is.</p>
