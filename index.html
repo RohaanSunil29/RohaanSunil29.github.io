@@ -556,7 +556,8 @@ nav a:hover,nav a.active{color:var(--ink);text-decoration-color:var(--ink)}
 .cert-line .ck{background:#DCEADB;color:#0F4F4B}
 .ring .val{stroke:#FFFBF2}
 .school:first-child,.school:last-child{border-top:3px solid var(--ink)}
-.edu2{grid-template-columns:minmax(0,1fr)}
+.edu2{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+@media (max-width:860px){.edu2{grid-template-columns:minmax(0,1fr)}}
 .edu-sec .school{max-width:none}
 /* chapters */
 .chapter{position:relative}
@@ -798,6 +799,18 @@ section[id],.chapter{scroll-margin-top:64px}
           </div>
         </div>
         <div class="edu-chips"><span>Grande École - Master in Management</span><span>Global Circular Economy Chair</span><span>Operations Director, 180 Degrees Consulting</span></div>
+      </article><article class="school">
+        <div class="school-top">
+          <div>
+            <h3>National Institute of Technology Karnataka</h3>
+            <p class="loc">India · 2019 – 2023</p>
+          </div>
+          <div class="ring" role="img" aria-label="CGPA 8.36 out of 10">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="34"/><circle class="val" cx="40" cy="40" r="34" style="stroke-dasharray:213.6;stroke-dashoffset:35.0"/></svg>
+            <span><b>8.36</b><small>/ 10 CGPA</small></span>
+          </div>
+        </div>
+        <div class="edu-chips"><span>B.Tech, Chemical Engineering</span><span>Consultant and Branch Head, 180 Degrees Consulting</span></div>
       </article></div></section>
   <section id="work">
     <div class="sec-head"><div><h3 class="sub-title">Problems I’ve Worked On</h3></div></div>
