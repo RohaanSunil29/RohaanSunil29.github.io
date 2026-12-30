@@ -736,6 +736,13 @@ footer{padding-bottom:84px}
 .flips.car .face.front h3{text-align:center}
 .flips.car .face.front .status{align-self:flex-end;order:1;margin-top:auto;margin-bottom:0}
 .flips.car .face.front .flip-btn{order:2;margin-top:30px}
+/* shorter cards: trim the empty space */
+@media (min-width:521px){#ai .flips.car .flip{height:548px}#work .flips.car .flip{height:462px}}
+@media (min-width:521px) and (max-width:980px){#ai .flips.car .flip{height:508px}#work .flips.car .flip{height:455px}}
+#work .flips.car .face.front .cover{height:250px;margin:14px 0 6px;object-fit:contain;border-radius:14px;background:transparent}
+@media (min-width:521px){#work .flips.car .flip{height:548px}}
+@media (max-width:520px){#work .flips.car .face.front .cover{height:190px;margin:10px 0 4px}#work .flips.car .flip{height:600px}}
+@media (min-width:521px){#work .flips.car .flip{height:566px}}
 </style>
 </head>
 <body>
