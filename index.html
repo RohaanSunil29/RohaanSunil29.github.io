@@ -1431,9 +1431,9 @@ document.querySelectorAll('.ct[data-copy]').forEach(function(b){
 (function(){
   if(!('IntersectionObserver' in window)) return;
   try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
-  var els=[].slice.call(document.querySelectorAll('.ch-open,.xr,.flip,.case:not(.cs-body),.skill-card,.tools-wrap,.school'));
+  var els=[].slice.call(document.querySelectorAll('.ch-open,.xr,.flip,.case:not(.cs-body),.skill-card,.tools-wrap,.school,#contact .contact'));
   var vh=window.innerHeight||800;
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -14% 0px'});
   els.forEach(function(e){ if(true){ if(e.classList.contains('flip')||e.classList.contains('case')){var sb=[].slice.call(e.parentNode.children).filter(function(x){return x.classList.contains('flip')||x.classList.contains('case');});var ix=sb.indexOf(e);if(ix>0)e.style.animationDelay=(ix*0.12)+'s';} e.classList.add('pre'); io.observe(e); } });
   setTimeout(function(){ els.forEach(function(e){ e.classList.remove('pre'); }); },8000);
 })();
