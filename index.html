@@ -557,7 +557,7 @@ nav a:hover,nav a.active{color:var(--ink);text-decoration-color:var(--ink)}
 .ring .val{stroke:#FFFBF2}
 .school:first-child,.school:last-child{border-top:3px solid var(--ink)}
 .edu2{grid-template-columns:minmax(0,1fr)}
-.edu-sec .school{max-width:640px}
+.edu-sec .school{max-width:none}
 /* chapters */
 .chapter{position:relative}
 .ch-open{padding:96px 0 32px}
@@ -607,6 +607,37 @@ body{overflow-x:clip}
 .hero-main{align-items:start}
 @media (min-width:861px){.hero-main .intro{padding-top:56px}}
 @media (prefers-reduced-motion:no-preference){.hero-kicker{animation:rise2 .8s cubic-bezier(.2,.7,.2,1) 0s both}}
+
+/* ---------- tighter layout: big "Who Am I", left-aligned intro ---------- */
+.hero-kicker{display:none}
+.hero-title{font-size:clamp(46px,8vw,92px);font-weight:600;letter-spacing:-.02em;line-height:1;text-align:left;margin:0}
+.hero-title::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:var(--ink);margin-top:20px}
+.hero{padding-block:36px 0;gap:0}
+.hero-name{text-align:left;margin-top:26px}
+.hero h1{font-size:clamp(34px,4.4vw,56px)}
+.hero .tagline{margin-top:8px;font-size:clamp(19px,1.9vw,24px);white-space:normal}
+.hero-main .lede{margin-top:0}
+.hero-main .intro{padding-top:14px}
+@media (min-width:861px){
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:40px;align-items:start}
+  .hero-main{display:contents}
+  .hero-title{grid-column:1;grid-row:1}
+  .hero-name{grid-column:1;grid-row:2}
+  .hero-main .intro{grid-column:1;grid-row:3;padding-top:14px}
+  .hero-photo{grid-column:2;grid-row:1 / span 3;align-self:start;margin-top:8px}
+}
+@media (max-width:860px){.hero-name{margin-top:20px}.hero-main{margin-top:8px}}
+@media (prefers-reduced-motion:no-preference){.hero-title{animation:rise2 .8s cubic-bezier(.2,.7,.2,1) 0s both}}
+/* less empty space between sections */
+section[id]{padding-block:24px}
+.ch-open{padding:56px 0 20px}
+.ch-open .bridge{margin-top:14px}
+.ch-open h2::after,.hero-title::after{margin-top:16px}
+.next-wrap{margin:24px 0 0}
+.edu-sec{padding-block:0 8px}
+.sub-title{margin-top:12px}
+#experience .ch-open{padding-top:48px}
+@media (max-width:860px){.ch-open{padding:44px 0 16px}}
 </style>
 </head>
 <body>
@@ -626,7 +657,7 @@ body{overflow-x:clip}
   </nav>
 
   <header class="hero" id="about">
-    <p class="hero-kicker">Who Am I</p>
+    <h2 class="hero-title">Who Am I</h2>
     <h1 class="hero-name">Rohaan Sunil<span class="tagline">I turn market data into <em>actionable</em> recommendations</span></h1>
     <div class="hero-main">
     <div class="intro">
