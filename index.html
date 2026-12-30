@@ -667,6 +667,13 @@ section[id],.chapter{scroll-margin-top:64px}
 .next-btn .arr{display:inline-block}
 footer{padding-bottom:32px}
 @media (prefers-reduced-motion:no-preference){.next-btn:hover .arr{animation:nudge 1s ease-in-out infinite}}
+
+/* one-line tagline */
+.hero .tagline{white-space:nowrap;font-size:clamp(12px,3.85vw,24px)}
+@media (min-width:861px){.hero .tagline{font-size:clamp(15px,1.75vw,24px)}}
+.ch-open{padding:48px 0 16px}
+@media (max-width:860px){.ch-open{padding:40px 0 14px}}
+@media (max-width:520px){.hero .cta{gap:8px}.hero .btn.sm{padding:10px 14px;font-size:15px}.hero .btn.icon{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -706,7 +713,7 @@ footer{padding-bottom:32px}
   
 
   <section id="experience">
-    <div class="ch-open"><p class="ch-kicker">Inside real teams</p><h2>What I’ve Done</h2><p class="bridge">Time inside marketing teams at Saint-Gobain and Stellantis, working on live data and real decisions</p></div>
+    <div class="ch-open"><h2>What I’ve Done</h2></div>
 
     <div class="xr-list">
       <article class="xr" id="role-sg">
@@ -799,7 +806,7 @@ footer{padding-bottom:32px}
   
 
   <div class="chapter" id="essec">
-  <div class="ch-open"><p class="ch-kicker">ESSEC · Paris · 2023 – 2026</p><h2>Where I Learned</h2><p class="bridge">A Grande École master in Paris, with client projects alongside</p></div>
+  <div class="ch-open"><h2>Where I Learned</h2></div>
   <section class="edu-sec"><div class="edu2"><article class="school">
         <div class="school-top">
           <div>
@@ -995,7 +1002,7 @@ footer{padding-bottom:32px}
   </div>
 
   <section id="ai">
-    <div class="ch-open"><p class="ch-kicker">Built on the side</p><h2>What I’ve Built</h2><p class="bridge">Projects that answer a real question with data and AI, from GA4 analytics to AI workflows</p></div>
+    <div class="ch-open"><h2>What I’ve Built</h2></div>
 
     <div class="flips">
       <article class="flip" aria-label="GA4 E-Commerce Analytics" style="--c:#CFE5DF;--ci:#0F4F4B">
@@ -1229,7 +1236,7 @@ footer{padding-bottom:32px}
   </section>
 
   <section id="toolkit">
-    <div class="ch-open"><p class="ch-kicker">Behind the work</p><h2>What I Work With</h2><p class="bridge">The skills, tools and certifications used along the way</p></div>
+    <div class="ch-open"><h2>What I Work With</h2></div>
     <div class="kit2 skill-card">
       <div class="kgroup">
         <span class="k">Skills</span>
