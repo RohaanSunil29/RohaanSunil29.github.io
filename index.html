@@ -658,6 +658,15 @@ section[id],.chapter{scroll-margin-top:64px}
 
 .hero{padding-bottom:44px}
 @media (max-width:860px){.hero{padding-bottom:28px}}
+
+/* in-flow "next section" buttons */
+.next-wrap{margin:48px 0 -32px}
+.next-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:12px;border:1.5px solid #FFFBF2;color:#FFFBF2;font-size:18px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.next-btn:hover{background:#FFFBF2;color:#0F4F4B}
+.next-btn:focus-visible{outline:3px solid #A8E0C4;outline-offset:3px}
+.next-btn .arr{display:inline-block}
+footer{padding-bottom:32px}
+@media (prefers-reduced-motion:no-preference){.next-btn:hover .arr{animation:nudge 1s ease-in-out infinite}}
 </style>
 </head>
 <body>
@@ -784,6 +793,7 @@ section[id],.chapter{scroll-margin-top:64px}
         </div>
       </article>
     </div>
+    <p class="next-wrap"><a class="next-btn" href="#essec">Next: Where I Learned <span class="arr" aria-hidden="true">↓</span></a></p>
   </section>
 
   
@@ -980,6 +990,7 @@ section[id],.chapter{scroll-margin-top:64px}
         <p>Small AI agents for everyday marketing tasks, such as tailoring a CV to a job description in one step. Code on <a href="https://github.com/RohaanSunil29" target="_blank" rel="noopener">GitHub</a>.</p>
       </article>
     </div>
+    <p class="next-wrap"><a class="next-btn" href="#ai">Next: What I’ve Built <span class="arr" aria-hidden="true">↓</span></a></p>
   </section>
   </div>
 
@@ -1214,6 +1225,7 @@ section[id],.chapter{scroll-margin-top:64px}
         </div>
       </div>
     </dialog>
+    <p class="next-wrap"><a class="next-btn" href="#toolkit">Next: What I Work With <span class="arr" aria-hidden="true">↓</span></a></p>
   </section>
 
   <section id="toolkit">
@@ -1245,6 +1257,7 @@ section[id],.chapter{scroll-margin-top:64px}
         <a class="cert-line" href="certificates/mckinsey-forward.pdf" target="_blank" rel="noopener"><span class="ck" aria-hidden="true">✓</span><b>McKinsey.org · Forward Program</b><small>↗</small></a>
       </div>
     </div>
+    <p class="next-wrap"><a class="next-btn" href="#contact">Next: Let’s Connect <span class="arr" aria-hidden="true">↓</span></a></p>
   </section>
 
   
@@ -1266,8 +1279,6 @@ section[id],.chapter{scroll-margin-top:64px}
       </div>
     </div>
   </section>
-
-  <a class="nextfab" id="nextfab" href="#experience"><span class="lbl">Next: What I’ve Done</span> <span class="arr" aria-hidden="true">↓</span></a>
   <div class="progress" aria-hidden="true"></div>
   <footer>© Rohaan Sunil</footer>
 </div>
